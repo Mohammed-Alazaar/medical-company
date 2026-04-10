@@ -1,0 +1,54 @@
+<%- include('../../includes/sellercompany/head.ejs') %>
+    <link rel="stylesheet" href="/css/sellercompany/view-technical-request.css">
+
+    <body>
+        <%- include('../../includes/sellercompany/navbar-dash.ejs') %>
+
+            <section class="sidebar-content-container">
+                <section class="sidebar-container">
+                    <%- include('../../includes/sellercompany/sidebar.ejs') %>
+                </section>
+
+                <section class="content-container">
+                    <div class="requests-content-container">
+                        <h1>Contact Message Details</h1>
+                        <a class="backbtn" href="/admin/contact-messages">← Back</a>
+
+                        <div class="detail-box">
+                            <p><strong>First Name:</strong> <%= message.firstName %></p>
+                            <p><strong>Last Name:</strong> <%= message.lastName %></p>
+                            <p><strong>Email:</strong> <%= message.email %></p>
+                            <p><strong>Subject:</strong> <%= message.subject %></p>
+                            <p><strong>Message:</strong> <%= message.message %></p>
+                            <p><strong>Status:</strong> <%= message.isDone ? '✅ Done' : '⏳ Pending' %></p>
+                            <p><strong>Submitted On:</strong> <%= message.dateSubmitted.toLocaleString() %></p>
+                        </div>
+
+                        <div class="detail-box" style="margin-top:1.5rem;">
+                            <h3 style="margin:0 0 1rem; font-size:1rem; color:#555; text-transform:uppercase; letter-spacing:.05em;">Submission Metadata</h3>
+                            <p><strong>Language:</strong> <%= message.lang || '-' %></p>
+                            <p><strong>Country:</strong> <%= message.geoLocation?.country || '-' %></p>
+                            <p><strong>Region / State:</strong> <%= message.geoLocation?.region || '-' %></p>
+                            <p><strong>City:</strong> <%= message.geoLocation?.city || '-' %></p>
+                            <p><strong>ISP / Org:</strong> <%= message.geoLocation?.isp || '-' %></p>
+                            <p><strong>IP Address:</strong> <%= message.ipAddress || '-' %></p>
+                            <p><strong>Referrer:</strong> <%= message.referrer || '-' %></p>
+                            <p><strong>Browser / OS:</strong> <%= message.userAgent || '-' %></p>
+                        </div>
+
+                        <div class="button-container">
+                            <% if (!message.isDone) { %>
+                                <form action="/admin/mark-contactus-done" method="POST" style="display:inline;">
+                                    <input type="hidden" name="messageId" value="<%= message._id %>">
+                                    <button type="submit">Mark as Done</button>
+                                </form>
+                                <% } %>
+                                    <a href="/admin/contactus-pdf/<%= message._id %>">📄 Export PDF</a>
+
+                        </div>
+
+                    </div>
+                </section>
+            </section>
+
+    </body>

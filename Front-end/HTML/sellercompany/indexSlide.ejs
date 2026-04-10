@@ -1,0 +1,46 @@
+<%- include('../../includes/sellercompany/head.ejs') %>
+    <link rel="stylesheet" href="/css/sellercompany/indexSlide.css">
+    <%- include('../../includes/sellercompany/head-end.ejs') %>
+
+    <body>
+        <%- include('../../includes/sellercompany/navbar-dash.ejs') %>
+        <section class="sidebar-content-container">
+            <section class="sidebar-container">
+                <%- include('../../includes/sellercompany/sidebar.ejs') %>
+            </section>
+
+            <section class="slideshow-dashboard-container">
+                <h2>Slideshow Images</h2>
+                <a href="/admin/addslideshow" class="add-slide-button">+ Add New Slide</a>
+
+                <div class="slides-grid">
+                    <% slides.forEach(slide => {
+                       const tr = slide.translations || {};
+                       const displayTitle =
+                         tr.en?.title || tr.de?.title || tr.tr?.title ||
+                         tr.fr?.title || tr.es?.title || '(No title)';
+                    %>
+                        <div class="slide-card">
+                            <img src="<%= slide.image %>" alt="<%= displayTitle %>">
+                            <h3><%= displayTitle %></h3>
+                            <div class="lang-badges">
+                                <% ['en','es','de','tr','fr'].forEach(l => {
+                                   const st = tr[l]?.status || 'none';
+                                   if (st !== 'none') { %>
+                                <span class="lang-badge lang-<%= st %>"><%= l.toUpperCase() %></span>
+                                <% } }) %>
+                            </div>
+                            <div class="slide-actions">
+                                <a href="/admin/slideshow/edit/<%= slide._id %>" class="edit-button">Edit</a>
+                                <form action="/admin/slideshow/delete/<%= slide._id %>" method="POST">
+                                    <button type="submit" class="delete-button"
+                                        onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            </section>
+        </section>
+    </body>
+</html>

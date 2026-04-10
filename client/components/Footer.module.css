@@ -1,0 +1,167 @@
+.footer {
+  background: #0d1b2a;
+  color: #cdd5df;
+}
+
+/* ── Newsletter Banner ─────────────────────────── */
+.newsletter {
+  background: #0057a8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 3rem;
+  flex-wrap: wrap;
+}
+
+.newsletter p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.newsletterForm {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.newsletterForm input {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.9rem;
+  min-width: 240px;
+  outline: none;
+  color: #1a1a1a;
+}
+
+.newsletterForm button {
+  padding: 0.5rem 1.25rem;
+  background: #fff;
+  color: #0057a8;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.newsletterForm button:hover {
+  background: #e8f0fe;
+}
+
+.successMsg {
+  color: #a7f3d0;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.errorMsg {
+  color: #fca5a5;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+/* ── Footer Body ───────────────────────────────── */
+.body {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.brand p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #9aaebf;
+}
+
+/* ── Link Columns ──────────────────────────────── */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.columns h4 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  margin-bottom: 0.75rem;
+}
+
+.columns ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.columns li a {
+  font-size: 0.88rem;
+  color: #9aaebf;
+  transition: color 0.2s;
+}
+
+.columns li a:hover {
+  color: #fff;
+}
+
+/* ── Bottom Bar ────────────────────────────────── */
+.bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 1rem 3rem;
+  text-align: center;
+}
+
+.bottom p {
+  font-size: 0.82rem;
+  color: #6b8099;
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 900px) {
+  .newsletter {
+    padding: 1.25rem 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .body {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.5rem;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletterForm {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .newsletterForm input {
+    min-width: unset;
+    width: 100%;
+  }
+}

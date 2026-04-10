@@ -1,0 +1,26 @@
+.page { padding: 2rem 0 5rem; background: #fff; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+.breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #666; margin-bottom: 2rem; }
+.breadcrumb a { color: #0057a8; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 320px 100px; gap: 0.75rem; }
+.mainImg { grid-column: 1 / -1; position: relative; border-radius: 12px; overflow: hidden; background: #f5f7fa; }
+.thumbImg { position: relative; border-radius: 8px; overflow: hidden; background: #f5f7fa; }
+.img { object-fit: contain; }
+.info h1 { font-size: 2rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.5rem; line-height: 1.2; }
+.productName { font-size: 0.95rem; color: #0057a8; font-weight: 600; margin-bottom: 1rem; }
+.desc { font-size: 0.95rem; color: #444; line-height: 1.7; margin-bottom: 1.5rem; }
+.downloads h3 { font-size: 1rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.5rem; }
+.downloads ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.downloadLink { font-size: 0.9rem; color: #0057a8; display: flex; align-items: center; gap: 0.4rem; transition: opacity 0.2s; }
+.downloadLink:hover { opacity: 0.7; }
+.specs { margin-top: 3rem; border-top: 1px solid #e5e7eb; padding-top: 2rem; }
+.specs h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.25rem; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.table tr { border-bottom: 1px solid #f0f0f0; }
+.even { background: #f8faff; }
+.specKey { padding: 0.75rem 1rem; font-weight: 600; color: #333; width: 40%; }
+.specValue { padding: 0.75rem 1rem; color: #555; }
+.backLink { display: inline-block; margin-top: 2rem; color: #0057a8; font-size: 0.9rem; font-weight: 600; }
+.backLink:hover { opacity: 0.7; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .gallery { grid-template-rows: 240px 80px; } }

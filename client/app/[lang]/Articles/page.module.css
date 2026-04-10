@@ -1,0 +1,18 @@
+.page { padding: 3rem 0 5rem; background: #fff; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+.heading { font-size: 2.25rem; font-weight: 700; color: #0d1b2a; margin-bottom: 2.5rem; }
+.empty { color: #888; font-size: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.card { border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid #e8edf2; transition: box-shadow 0.25s, transform 0.25s; display: flex; flex-direction: column; }
+.card:hover { box-shadow: 0 8px 28px rgba(0,87,168,0.12); transform: translateY(-3px); }
+.imgWrap { position: relative; height: 210px; background: #f5f7fa; }
+.img { object-fit: cover; }
+.body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.category { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #0057a8; }
+.body h2 { font-size: 1rem; font-weight: 700; color: #0d1b2a; line-height: 1.4; }
+.body p { font-size: 0.87rem; color: #666; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.readMore { font-size: 0.85rem; color: #0057a8; font-weight: 600; margin-top: auto; }
+.pagination { display: flex; gap: 0.5rem; margin-top: 3rem; justify-content: center; flex-wrap: wrap; }
+.pageBtn { padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid #d1d5db; font-size: 0.9rem; color: #333; transition: background 0.15s; }
+.pageBtn:hover { background: #f0f5ff; border-color: #0057a8; }
+.active { background: #0057a8; color: #fff; border-color: #0057a8; }

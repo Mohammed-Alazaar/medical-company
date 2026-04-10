@@ -1,0 +1,45 @@
+<%- include('../../includes/sellercompany/head.ejs') %>
+
+    <link rel="stylesheet" href="/css/sellercompany/addcataloge.css">
+
+    <%- include('../../includes/sellercompany/head-end.ejs') %>
+
+        <body>
+            <%- include('../../includes/sellercompany/navbar-dash.ejs') %>
+                <section class="sidebar-content-container">
+                    <section class="sidebar-container">
+                        <%- include('../../includes/sellercompany/sidebar.ejs') %>
+                    </section>
+
+
+
+                    <section class="content-container">
+                        <% if (query.error==='duplicate' ) { %>
+                            <div class="alert-error">❌ A category with this key already exists.</div>
+                            <% } else if (query.error==='unexpected' ) { %>
+                                <div class="alert-error">❌ An unexpected error occurred. Please try again.</div>
+                                <% } else if (query.success==='added' ) { %>
+                                    <div class="alert-success">✅ Category added successfully.</div>
+                                    <% } %>
+
+                                        <h1>Add Catalog Category</h1>
+                                        <form action="/admin/catalogs/add" method="POST">
+                                            <label>Category Name</label>
+                                            <input type="text" name="categoryName" required>
+                                            <label>Category Key (e.g. logo, generalCatalogs)</label>
+                                            <input type="text" name="categoryKey" required>
+                                            <button type="submit">Add Category</button>
+                                        </form>
+
+                    </section>
+
+                </section>
+
+
+
+
+
+                <script src="/assets/js-bar.js"></script>
+        </body>
+
+        </html>

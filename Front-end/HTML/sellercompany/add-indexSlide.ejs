@@ -1,0 +1,146 @@
+<%- include('../../includes/sellercompany/head.ejs') %>
+    <link rel="stylesheet" href="/css/sellercompany/add-article.css">
+    <%- include('../../includes/sellercompany/head-end.ejs') %>
+
+    <body>
+        <%- include('../../includes/sellercompany/navbar-dash.ejs') %>
+        <section class="sidebar-content-container">
+            <section class="sidebar-container">
+                <%- include('../../includes/sellercompany/sidebar.ejs') %>
+            </section>
+
+            <div class="form-container">
+                <h1><%= editing ? 'Edit Slide' : 'Add New Slide' %></h1>
+
+                <form action="<%= editing ? '/admin/slideshow/edit/' + slide._id : '/admin/slideshow/add' %>"
+                    method="POST" enctype="multipart/form-data">
+
+                    <!-- Shared image -->
+                    <label for="slideshowImage">Slide Image (shared for all languages)</label>
+                    <% if (editing && slide.image) { %>
+                        <img src="<%= slide.image %>" alt="Current slide image">
+                    <% } %>
+                    <input type="file" id="slideshowImage" name="slideshowImage" accept="image/*"
+                        <%= editing ? '' : 'required' %>>
+
+                    <!-- Language tabs -->
+                    <%
+                      const LANGS = [
+                        { key: 'en', label: 'EN', name: 'English' },
+                        { key: 'es', label: 'ES', name: 'Spanish' },
+                        { key: 'de', label: 'DE', name: 'German' },
+                        { key: 'tr', label: 'TR', name: 'Turkish' },
+                        { key: 'fr', label: 'FR', name: 'French' }
+                      ];
+                    %>
+                    <div class="lang-tabs-header">
+                        <div class="lang-tabs">
+                            <% LANGS.forEach((l, idx) => {
+                               const t = slide?.translations?.[l.key];
+                               const st = t?.status || 'none';
+                            %>
+                            <button type="button"
+                                class="lang-tab-btn <%= idx === 0 ? 'active' : '' %>"
+                                data-lang="<%= l.key %>">
+                                <% if (st === 'published') { %><span class="tab-dot dot-published"></span>
+                                <% } else if (st === 'draft') { %><span class="tab-dot dot-draft"></span>
+                                <% } %>
+                                <%= l.label %> <span class="lang-full-name"><%= l.name %></span>
+                            </button>
+                            <% }) %>
+                        </div>
+                    </div>
+
+                    <% LANGS.forEach((l, idx) => {
+                       const t = slide?.translations?.[l.key] || {};
+                       const currentStatus = t.status || 'none';
+                    %>
+                    <div id="tab-<%= l.key %>" class="lang-tab-content <%= idx === 0 ? 'active' : '' %>">
+                        <input type="hidden" id="status_<%= l.key %>" name="<%= l.key %>_status"
+                               value="<%= currentStatus %>">
+
+                        <label>Title (<%= l.name %>)</label>
+                        <input type="text" name="<%= l.key %>_title" value="<%= t.title || '' %>">
+
+                        <label>Description (<%= l.name %>)</label>
+                        <textarea name="<%= l.key %>_desc" rows="4"><%= t.desc || '' %></textarea>
+
+                        <label>Button Label (<%= l.name %>) <span style="font-weight:400;font-size:13px;color:#888;">— optional, e.g. "View Products"</span></label>
+                        <input type="text" name="<%= l.key %>_buttonLabel" value="<%= t.buttonLabel || '' %>" placeholder="Leave empty to hide the button">
+
+                        <label>Button Link (<%= l.name %>) <span style="font-weight:400;font-size:13px;color:#888;">— optional, e.g. /en/products/water-bath-series</span></label>
+                        <input type="text" name="<%= l.key %>_buttonLink" value="<%= t.buttonLink || '' %>" placeholder="Leave empty to hide the button">
+
+                        <div class="status-section">
+                            <label>Publication status for <%= l.name %></label>
+                            <div class="status-buttons" id="status-btns-<%= l.key %>">
+                                <button type="button"
+                                    class="status-btn btn-draft <%= currentStatus === 'draft' ? 'active' : '' %>"
+                                    data-lang="<%= l.key %>" data-val="draft">
+                                    Save as Draft
+                                </button>
+                                <button type="button"
+                                    class="status-btn btn-publish <%= currentStatus === 'published' ? 'active' : '' %>"
+                                    data-lang="<%= l.key %>" data-val="published">
+                                    Publish
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+
+                    <div class="form-buttons">
+                        <button type="submit"><%= editing ? 'Update Slide' : 'Save Slide' %></button>
+                        <a href="/admin/slideshow" class="cancel-button">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <script nonce="<%= nonce %>">
+        (function () {
+            var initialized = {};
+
+            function showTab(lang) {
+                document.querySelectorAll('.lang-tab-content').forEach(function (el) { el.classList.remove('active'); });
+                document.querySelectorAll('.lang-tab-btn').forEach(function (el) { el.classList.remove('active'); });
+                var c = document.getElementById('tab-' + lang);
+                if (c) c.classList.add('active');
+                var b = document.querySelector('.lang-tab-btn[data-lang="' + lang + '"]');
+                if (b) b.classList.add('active');
+            }
+
+            document.querySelectorAll('.lang-tab-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () { showTab(this.dataset.lang); });
+            });
+
+            document.querySelectorAll('.status-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var lang = this.dataset.lang;
+                    var val = this.dataset.val;
+                    var hidden = document.getElementById('status_' + lang);
+                    var container = document.getElementById('status-btns-' + lang);
+                    if (hidden.value === val) {
+                        hidden.value = 'none';
+                        container.querySelectorAll('.status-btn').forEach(function (b) { b.classList.remove('active'); });
+                    } else {
+                        hidden.value = val;
+                        container.querySelectorAll('.status-btn').forEach(function (b) { b.classList.remove('active'); });
+                        this.classList.add('active');
+                    }
+                    var tabBtn = document.querySelector('.lang-tab-btn[data-lang="' + lang + '"]');
+                    if (tabBtn) {
+                        var dot = tabBtn.querySelector('.tab-dot');
+                        if (dot) dot.remove();
+                        if (hidden.value === 'published' || hidden.value === 'draft') {
+                            var newDot = document.createElement('span');
+                            newDot.className = 'tab-dot dot-' + hidden.value;
+                            tabBtn.insertBefore(newDot, tabBtn.firstChild);
+                        }
+                    }
+                });
+            });
+        })();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,67 @@
+.section {
+  padding: 5rem 0;
+  background: #f8faff;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0d1b2a;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(0,87,168,0.14);
+}
+
+.imageWrap {
+  position: relative;
+  height: 200px;
+  background: #f5f7fa;
+}
+
+.image {
+  object-fit: contain;
+  padding: 1rem;
+}
+
+.info {
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.info h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0d1b2a;
+  margin-bottom: 0.4rem;
+}
+
+.info p {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.5;
+}

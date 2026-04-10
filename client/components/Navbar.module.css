@@ -1,0 +1,368 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 72px;
+  gap: 2rem;
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
+/* ── Desktop Menu ─────────────────────────────── */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  flex: 1;
+}
+
+.menuItem a,
+.dropdownTrigger {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+
+.menuItem a:hover,
+.dropdownTrigger:hover {
+  color: var(--color-primary, #0057a8);
+  background: #f0f5ff;
+}
+
+.dropdownItem {
+  position: relative;
+}
+
+.chevron {
+  font-size: 0.7rem;
+  color: #0057a8;
+}
+
+/* ── Dropdown ─────────────────────────────────── */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  min-width: 220px;
+  list-style: none;
+  padding: 0.5rem 0;
+  animation: fadeDown 0.15s ease;
+}
+
+.dropdown li a {
+  display: block;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  color: #333;
+  transition: background 0.15s, color 0.15s;
+}
+
+.dropdown li a:hover {
+  background: #f0f5ff;
+  color: #0057a8;
+}
+
+/* ── Mega Menu ────────────────────────────────── */
+.megaMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.14);
+  display: grid;
+  grid-template-columns: 260px 220px 200px;
+  gap: 0;
+  animation: fadeDown 0.15s ease;
+  overflow: hidden;
+}
+
+.megaProducts {
+  padding: 1rem;
+  border-right: 1px solid #f0f0f0;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.megaModels {
+  padding: 1rem;
+  border-right: 1px solid #f0f0f0;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.megaModels ul {
+  list-style: none;
+}
+
+.megaModels li a {
+  display: block;
+  padding: 0.35rem 0;
+  font-size: 0.85rem;
+  color: #444;
+  transition: color 0.15s;
+}
+
+.megaModels li a:hover {
+  color: #0057a8;
+}
+
+.megaPreview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #f8faff;
+}
+
+.megaTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #888;
+  margin-bottom: 0.75rem;
+}
+
+.megaProductItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.megaProductItem:hover,
+.megaProductItem.active {
+  background: #f0f5ff;
+}
+
+.megaProductItem span {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.megaProductItem strong {
+  font-size: 0.88rem;
+  color: #1a1a1a;
+}
+
+.megaProductItem small {
+  font-size: 0.77rem;
+  color: #777;
+}
+
+.productThumb {
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.arrow {
+  color: #0057a8;
+  font-size: 1.1rem;
+}
+
+/* ── Language Switcher ────────────────────────── */
+.langSwitcher {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.langToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: #fff;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.langToggle:hover {
+  border-color: #0057a8;
+}
+
+.langOptions {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  min-width: 130px;
+  padding: 0.4rem 0;
+  animation: fadeDown 0.15s ease;
+}
+
+.langOptions li button {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 1rem;
+  text-align: left;
+  font-size: 0.88rem;
+  color: #333;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+.langOptions li button:hover {
+  background: #f0f5ff;
+}
+
+.activeLang {
+  color: #0057a8 !important;
+  font-weight: 700;
+}
+
+/* ── Hamburger ────────────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.4rem;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  transition: 0.25s;
+}
+
+/* ── Mobile Menu ──────────────────────────────── */
+.mobileMenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  padding: 1rem 1.5rem 1.5rem;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+}
+
+.mobileMenu ul {
+  list-style: none;
+}
+
+.mobileMenu > ul > li {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 0.25rem 0;
+}
+
+.mobileMenu details summary {
+  padding: 0.6rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobileMenu details summary::-webkit-details-marker { display: none; }
+
+.mobileMenu details ul {
+  padding: 0.25rem 1rem 0.5rem;
+}
+
+.mobileMenu details li a {
+  display: block;
+  padding: 0.35rem 0;
+  font-size: 0.88rem;
+  color: #444;
+}
+
+.mobileMenu > ul > li > a {
+  display: block;
+  padding: 0.6rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.mobileLang {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.mobileLang button {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.mobileLang button:hover {
+  border-color: #0057a8;
+  color: #0057a8;
+}
+
+/* ── Animation ────────────────────────────────── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 1024px) {
+  .menu,
+  .langSwitcher {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .mobileMenu {
+    display: block;
+  }
+}

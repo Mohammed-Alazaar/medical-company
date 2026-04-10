@@ -1,0 +1,23 @@
+.page { background: #fff; }
+.hero { position: relative; height: 60vh; min-height: 360px; max-height: 600px; overflow: hidden; }
+.heroImg { object-fit: cover; }
+.heroOverlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0.2) 100%); }
+.heroContent { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 3rem; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; }
+.heroContent h1 { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 700; color: #fff; }
+.heroContent p { font-size: 1.1rem; color: rgba(255,255,255,0.88); max-width: 540px; }
+.container { max-width: 1280px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+.intro { margin-bottom: 3rem; max-width: 860px; }
+.intro h2 { font-size: 1.75rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1rem; }
+.intro p { font-size: 1rem; color: #555; line-height: 1.7; }
+.features { margin-bottom: 3rem; }
+.featuresGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+.featureCard { background: #f8faff; border-radius: 12px; padding: 1.5rem; border: 1px solid #e8edf2; }
+.featureImg { position: relative; width: 60px; height: 60px; margin-bottom: 0.75rem; }
+.img { object-fit: contain; }
+.featureCard h3 { font-size: 1rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.4rem; }
+.featureCard p { font-size: 0.87rem; color: #666; line-height: 1.55; }
+.related h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
+.productGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+.productCard { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 1.25rem; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff; transition: box-shadow 0.2s; text-align: center; font-size: 0.9rem; font-weight: 600; color: #0d1b2a; }
+.productCard:hover { box-shadow: 0 4px 16px rgba(0,87,168,0.12); }
+.productImg { position: relative; width: 120px; height: 90px; }

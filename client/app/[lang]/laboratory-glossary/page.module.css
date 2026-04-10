@@ -1,0 +1,14 @@
+.page { padding: 3rem 0 5rem; background: #fff; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+.heading { font-size: 2.25rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
+.alphaNav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.5rem; }
+.alphaBtn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 6px; background: #f0f5ff; color: #0057a8; font-weight: 700; font-size: 0.9rem; transition: background 0.15s; }
+.alphaBtn:hover { background: #0057a8; color: #fff; }
+.disabled { opacity: 0.3; pointer-events: none; }
+.empty { color: #888; }
+.terms { display: flex; flex-direction: column; gap: 2rem; }
+.letterSection {}
+.letter { font-size: 1.75rem; font-weight: 700; color: #0057a8; margin-bottom: 0.75rem; border-bottom: 2px solid #e0eaff; padding-bottom: 0.35rem; }
+.term { padding: 1rem 0; border-bottom: 1px solid #f0f0f0; }
+.term h3 { font-size: 1rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.4rem; }
+.term div { font-size: 0.9rem; color: #555; line-height: 1.65; }
