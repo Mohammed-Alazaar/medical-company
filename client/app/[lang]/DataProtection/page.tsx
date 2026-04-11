@@ -29,7 +29,7 @@ export default async function DataProtectionPage({ params }: Props) {
     <StaticPageLayout title={data.content?.pageTitle || data.pageTitle || headings[lang]}>
       {sections.length > 0 ? (
         sections.map((s: any, i: number) => (
-          <section key={i}><h2>{s.title}</h2><div dangerouslySetInnerHTML={{ __html: s.body }} /></section>
+          <section key={i}><h2>{s.title}</h2><div dangerouslySetInnerHTML={{ __html: s.body ?? '' }} /></section>
         ))
       ) : <p>Content available soon.</p>}
     </StaticPageLayout>

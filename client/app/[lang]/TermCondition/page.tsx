@@ -32,7 +32,7 @@ export default async function TermConditionPage({ params }: Props) {
         sections.map((s, i) => (
           <section key={i}>
             <h2>{s.title}</h2>
-            <div dangerouslySetInnerHTML={{ __html: s.body }} />
+            <div dangerouslySetInnerHTML={{ __html: s.body ?? '' }} />
           </section>
         ))
       ) : (
