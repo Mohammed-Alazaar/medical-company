@@ -117,13 +117,13 @@ export default function QuotePage() {
       const fd = new FormData();
       Object.entries({ ...form, lang }).forEach(([k, v]) => fd.append(k, v));
 
-      for (const productSlug of selectedProductSlugs) {
+      for (const productSlug of Array.from(selectedProductSlugs)) {
         const prod = products.find(p => p.slug === productSlug);
         if (!prod) continue;
         fd.append('selectedProducts[]', productName(prod, lang));
 
         const mSlugs = selectedModelSlugs.get(productSlug) || new Set<string>();
-        for (const mSlug of mSlugs) {
+        for (const mSlug of Array.from(mSlugs)) {
           const m = prod.Models.find(x => x.slug === mSlug);
           const mName = m ? modelName(m, lang) : mSlug;
           fd.append('selectedModels[]', mName);
