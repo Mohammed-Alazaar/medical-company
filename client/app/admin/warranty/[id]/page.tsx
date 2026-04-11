@@ -48,7 +48,7 @@ export default function WarrantyDetailPage() {
         <button onClick={() => { if (confirm('Delete?')) action('delete'); }} disabled={acting} className={`${styles.btn} ${styles.btnDanger}`}>Delete</button>
       </div>
       <div className={styles.detailCard}>
-        {[['Name', reg.name], ['Email', reg.email], ['Serial No', reg.serialNo], ['Status', reg.status], ['Purchase Date', reg.datePurchased ? new Date(reg.datePurchased).toLocaleDateString() : ''], ['Message', reg.message], ['Submitted', new Date(reg.createdAt).toLocaleString()]].map(([l, v]) =>
+        {[['Name', reg.name], ['Email', reg.email], ['Serial No', reg.serialNo], ['Status', reg.status], ['Purchase Date', reg.datePurchased ? new Date(reg.datePurchased).toLocaleDateString() : ''], ['Message', reg.message], ['Submitted', reg.createdAt ? new Date(reg.createdAt).toLocaleString() : 'N/A']].map(([l, v]) =>
           v ? <div key={l} className={styles.detailRow}><span className={styles.detailLabel}>{l}</span><span className={styles.detailValue}>{v}</span></div> : null
         )}
       </div>

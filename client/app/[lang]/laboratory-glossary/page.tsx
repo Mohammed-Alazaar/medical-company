@@ -19,10 +19,21 @@ export default async function GlossaryPage({ params }: Props) {
 
   const { terms } = await getGlossary(lang).catch(() => ({ terms: [], categories: [] }));
 
+  // Glossary model: root `term`/`definition` fields are English;
+  // other languages live in `translations.{lowercase_lang}.term/definition`
+  function termText(t: any): string {
+    const ll = lang.toLowerCase();
+    return t.translations?.[ll]?.term || t.term || '';
+  }
+  function termDef(t: any): string {
+    const ll = lang.toLowerCase();
+    return t.translations?.[ll]?.definition || t.definition || '';
+  }
+
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const byLetter: Record<string, any[]> = {};
   terms.forEach((term: any) => {
-    const word = term.term?.[lang] || term.term?.EN || '';
+    const word = termText(term);
     const letter = word[0]?.toUpperCase() || '#';
     if (!byLetter[letter]) byLetter[letter] = [];
     byLetter[letter].push(term);
@@ -52,8 +63,8 @@ export default async function GlossaryPage({ params }: Props) {
                 <h2 className={styles.letter}>{l}</h2>
                 {byLetter[l].map((term: any) => (
                   <div key={term._id} className={styles.term}>
-                    <h3>{term.term?.[lang] || term.term?.EN}</h3>
-                    <div dangerouslySetInnerHTML={{ __html: term.definition?.[lang] || term.definition?.EN || '' }} />
+                    <h3>{termText(term)}</h3>
+                    <div dangerouslySetInnerHTML={{ __html: termDef(term) }} />
                   </div>
                 ))}
               </section>

@@ -336,7 +336,7 @@ router.get('/case-studies/:slug', async (req, res) => {
 router.get('/laboratory-glossary', async (req, res) => {
     const lang = getLang(req);
     try {
-        const terms = await Glossary.find().sort({ [`term.${lang}`]: 1 }).lean();
+        const terms = await Glossary.find().sort({ term: 1 }).lean();
         const categories = await GlossaryCategory.find().lean();
         res.json({ terms, categories });
     } catch (err) {

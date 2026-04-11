@@ -156,7 +156,7 @@ function SearchContent() {
                 const tr = a.translations?.[ll] || a.translations?.en;
                 if (!tr) return null;
                 return (
-                  <Link key={a._id} href={`/${ll}/articles/${tr.slug}`} className={styles.articleCard}>
+                  <Link key={a._id} href={`/${ll}/Articles/${tr.slug}`} className={styles.articleCard}>
                     {a.thumbnail && (
                       <div className={styles.articleImg}>
                         <Image src={a.thumbnail} alt={tr.title} fill sizes="80px" className={styles.img} />

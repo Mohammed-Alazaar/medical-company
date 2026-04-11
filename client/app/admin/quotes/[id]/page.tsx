@@ -52,7 +52,7 @@ export default function QuoteDetailPage() {
         <button onClick={del} disabled={acting} className={`${styles.btn} ${styles.btnDanger}`}>Delete</button>
       </div>
       <div className={styles.detailCard}>
-        {[['Company', quote.companyName], ['Contact', quote.contactName], ['Email', quote.email], ['Phone', quote.phone], ['Country', quote.country], ['Industry', quote.industry], ['Product Category', quote.productCategory], ['Product Model', quote.productModel], ['Quantity', quote.quantity], ['Message', quote.message], ['Status', quote.status], ['Date', new Date(quote.createdAt).toLocaleString()]].map(([l, v]) =>
+        {[['Company', quote.companyName], ['Contact', quote.contactName], ['Email', quote.email], ['Phone', quote.phone], ['Country', quote.country], ['Industry', quote.industry], ['Product Category', quote.productCategory], ['Product Model', quote.productModel], ['Quantity', quote.quantity], ['Message', quote.message], ['Status', quote.status], ['Date', quote.createdAt ? new Date(quote.createdAt).toLocaleString() : 'N/A']].map(([l, v]) =>
           v ? <div key={l} className={styles.detailRow}><span className={styles.detailLabel}>{l}</span><span className={styles.detailValue} style={{ whiteSpace: 'pre-wrap' }}>{v}</span></div> : null
         )}
       </div>

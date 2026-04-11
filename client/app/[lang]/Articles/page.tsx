@@ -43,7 +43,7 @@ export default async function ArticlesPage({ params, searchParams }: Props) {
               const tr = article.translations?.[langKey] || article.translations?.en;
               if (!tr) return null;
               return (
-                <Link key={article._id} href={`/${lang.toLowerCase()}/articles/${tr.slug}`} className={styles.card}>
+                <Link key={article._id} href={`/${lang.toLowerCase()}/Articles/${tr.slug}`} className={styles.card}>
                   {article.thumbnail && (
                     <div className={styles.imgWrap}>
                       <Image src={article.thumbnail} alt={tr.title} fill sizes="(max-width:768px) 100vw, 380px" className={styles.img} />

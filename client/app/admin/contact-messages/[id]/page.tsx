@@ -48,7 +48,7 @@ export default function ContactMessageDetailPage() {
         <button onClick={() => { if (confirm('Delete?')) action('delete'); }} disabled={acting} className={`${styles.btn} ${styles.btnDanger}`}>Delete</button>
       </div>
       <div className={styles.detailCard}>
-        {[['Name', `${msg.firstName} ${msg.lastName}`], ['Email', msg.email], ['Subject', msg.subject], ['Message', msg.message], ['Status', msg.isDone ? 'Done' : 'Pending'], ['Date', new Date(msg.dateSubmitted).toLocaleString()]].map(([l, v]) =>
+        {[['Name', `${msg.firstName} ${msg.lastName}`], ['Email', msg.email], ['Subject', msg.subject], ['Message', msg.message], ['Status', msg.isDone ? 'Done' : 'Pending'], ['Date', msg.dateSubmitted ? new Date(msg.dateSubmitted).toLocaleString() : 'N/A']].map(([l, v]) =>
           <div key={l} className={styles.detailRow}><span className={styles.detailLabel}>{l}</span><span className={styles.detailValue} style={{ whiteSpace: 'pre-wrap' }}>{v}</span></div>
         )}
       </div>
