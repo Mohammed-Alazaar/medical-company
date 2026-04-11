@@ -6,6 +6,26 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from '../../admin.module.css';
 
+async function compressImage(file: File, maxWidth = 800, quality = 0.82): Promise<File> {
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let { width, height } = img;
+      if (width > maxWidth) { height = Math.round((height * maxWidth) / width); width = maxWidth; }
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      canvas.getContext('2d')!.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => resolve(new File([blob!], file.name.replace(/\.[^/.]+$/, '.jpg'), { type: 'image/jpeg' })),
+        'image/jpeg', quality
+      );
+    };
+    img.src = url;
+  });
+}
+
 const LANGS = ['EN', 'ES', 'DE', 'TR', 'FR'];
 const LANG_LABELS: Record<string, string> = { EN: 'English', ES: 'Español', DE: 'Deutsch', TR: 'Türkçe', FR: 'Français' };
 const toLower = (l: string) => l.toLowerCase();
@@ -65,15 +85,17 @@ export default function EditTestimonialPage() {
       fd.append('industry', industry);
       fd.append('rating', rating);
       fd.append('featured', String(featured));
-      if (image) fd.append('testimonialImage', image);
-      if (logo) fd.append('testimonialLogo', logo);
+      if (image) fd.append('testimonialImage', await compressImage(image, 800));
+      if (logo) fd.append('testimonialLogo', await compressImage(logo, 400));
       LANGS.forEach(lang => {
         const d = langData[lang] || {};
         fd.append(`quote_${toLower(lang)}`, d.quote || '');
       });
       const res = await fetch(`/api/admin/testimonials/${id}`, { method: 'PUT', body: fd, credentials: 'include' });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Save failed');
+      if (res.status === 413) throw new Error('File too large even after compression. Please use a smaller image.');
+      let data: any = {};
+      try { data = await res.json(); } catch { /* non-JSON response */ }
+      if (!res.ok) throw new Error(data.error || `Server error (${res.status})`);
       setSuccess('Saved!');
     } catch (err: any) { setError(err.message); } finally { setSaving(false); }
   }
