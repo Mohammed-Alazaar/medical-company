@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -28,7 +28,7 @@ interface SearchResults {
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3010';
 
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams();
   const initialQ = searchParams.get('q') || '';
   const initialLang = (searchParams.get('lang') || 'EN').toUpperCase();
@@ -186,5 +186,13 @@ export default function SearchPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense>
+      <SearchContent />
+    </Suspense>
   );
 }
