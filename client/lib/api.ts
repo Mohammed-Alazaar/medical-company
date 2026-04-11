@@ -35,6 +35,10 @@ export async function getNavProducts(lang: Lang): Promise<NavProduct[]> {
   return apiFetch<NavProduct[]>(`/api/nav-products?lang=${lang}`);
 }
 
+export async function getProducts(lang: Lang) {
+  return apiFetch<{ products: Product[] }>(`/api/products?lang=${lang}`);
+}
+
 export async function getProductDetails(lang: Lang, productSlug: string) {
   return apiFetch<{ product: Product }>(`/api/products/${productSlug}?lang=${lang}`);
 }
@@ -74,7 +78,7 @@ export async function getIndustryBySlug(lang: Lang, slug: string) {
 // ─── Downloads ───────────────────────────────────────────────────────────────
 
 export async function getDownloads(lang: Lang) {
-  return apiFetch<{ categories: Array<{ name: string; products: Product[] }> }>(
+  return apiFetch<{ categories: any[]; products: Product[] }>(
     `/api/downloads?lang=${lang}`
   );
 }

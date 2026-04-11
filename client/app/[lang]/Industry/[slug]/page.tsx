@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
   try {
     const { industry } = await getIndustryBySlug(lang, params.slug);
-    const block = industry.Language?.[lang]?.[0] || {};
+    const block = (industry.Language?.[lang]?.[0] || {}) as any;
     return { title: block.slideTitle ? `${block.slideTitle} | DragLab` : 'DragLab' };
   } catch { return { title: 'DragLab' }; }
 }

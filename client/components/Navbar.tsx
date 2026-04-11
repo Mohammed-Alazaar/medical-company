@@ -137,7 +137,6 @@ export default function Navbar({ lang, navProducts }: Props) {
                 <div className={styles.megaProducts}>
                   <p className={styles.megaTitle}>{tr('products', lang)}</p>
                   {navProducts.map((product) => {
-                    const block = product.Language?.[lang]?.[0] || product.Language?.EN?.[0];
                     return (
                       <Link
                         key={product._id}

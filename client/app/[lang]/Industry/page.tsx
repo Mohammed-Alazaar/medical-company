@@ -28,7 +28,7 @@ export default async function IndustryPage({ params }: Props) {
         <h1 className={styles.heading}>{headings[lang]}</h1>
         <div className={styles.grid}>
           {industries.map((ind) => {
-            const block = ind.Language?.[lang]?.[0] || {};
+            const block = ind.Language?.[lang]?.[0] || {} as NonNullable<typeof ind.Language[typeof lang]>[number];
             const image = ind.sharedImages?.introImage || ind.sharedImages?.slideImage || '';
             return (
               <Link key={ind.slug} href={`/${lang.toLowerCase()}/industry/${ind.slug}`} className={styles.card}>

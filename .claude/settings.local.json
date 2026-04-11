@@ -23,7 +23,23 @@
       "Bash(wc -l \"/c/draglab marketıng mohammed/GitHub/DragLab-germany/Front-end/JS\"/*.js)",
       "Bash(find \"/c/draglab marketıng mohammed/GitHub/DragLab-germany/Front-end/css/customer\" -type f -name \"*.css\" -exec wc -l {} +)",
       "Bash(sed:*)",
-      "Bash(wc -l /d/githubProjects/medical-company/Front-end/JS/*.js)"
+      "Bash(wc -l /d/githubProjects/medical-company/Front-end/JS/*.js)",
+      "Bash(ls D:/githubProjects/medical-company/client/app/[lang]/)",
+      "Bash(ls D:/githubProjects/medical-company/client/app/[lang]/products/)",
+      "Bash(ls D:/githubProjects/medical-company/client/app/[lang]/products/[productSlug]/)",
+      "Bash(cat:*)",
+      "Bash(ls D:/githubProjects/medical-company/client/app/[lang]/knowledge-base/[category]/)",
+      "Bash(git -C D:/githubProjects/medical-company log --oneline --all -- 'client/app/search/page.tsx')",
+      "Bash(npx tsc:*)",
+      "Bash(xargs -I{} sh -c 'echo \"=== {} ===\" && head -5 D:/githubProjects/medical-company/models/{}')",
+      "Bash(mkdir -p \"D:/githubProjects/medical-company/client/app/admin/products/[id]/models/new\")",
+      "Bash(mkdir -p \"D:/githubProjects/medical-company/client/app/admin/products/[id]/models/[modelId]\")",
+      "Bash(mkdir -p \"D:/githubProjects/medical-company/client/app/admin/articles/[id]\")",
+      "Bash(mkdir -p \"D:/githubProjects/medical-company/client/app/admin/slideshow/[id]\")",
+      "Bash(mkdir -p \"D:/githubProjects/medical-company/client/app/admin/technical-requests/[id]\")",
+      "Bash(npm install:*)",
+      "Bash(git -C \"/d/githubProjects/medical-company\" status --short)",
+      "Bash(npm run:*)"
     ]
   }
 }

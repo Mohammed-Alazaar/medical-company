@@ -120,6 +120,24 @@ router.get('/home', async (req, res) => {
     }
 });
 
+// ─── Products Listing ─────────────────────────────────────────────────────────
+
+router.get('/products', async (req, res) => {
+    const lang = getLang(req);
+    try {
+        const products = await Product.find({
+            [`Language.${lang}`]: { $elemMatch: { publish: true } },
+        })
+            .select(['slug', 'ProductThumbnail', 'ProductSketch', 'ProductCategory', `Language.${lang}`, 'Language.EN'])
+            .lean();
+
+        res.json({ products });
+    } catch (err) {
+        console.error('/api/products error:', err);
+        res.status(500).json({ products: [] });
+    }
+});
+
 // ─── Product Details ──────────────────────────────────────────────────────────
 
 router.get('/products/:productSlug', async (req, res) => {

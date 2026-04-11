@@ -19,7 +19,7 @@ export default async function KnowledgeBaseCategoryPage({ params }: Props) {
   if (!SUPPORTED_LANGS.includes(lang)) notFound();
 
   const category = decodeURIComponent(params.category);
-  const { faqs, categories } = await getKnowledgeBase(lang).catch(() => ({ faqs: [], categories: [] }));
+  const { faqs, categories } = await getKnowledgeBase(lang).catch(() => ({ faqs: [] as any[], categories: [] as string[] }));
 
   const filtered = faqs.filter((f: any) => f.category === category);
   if (filtered.length === 0 && !categories.includes(category)) notFound();

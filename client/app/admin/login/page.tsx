@@ -11,25 +11,22 @@ export default function AdminLoginPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3010';
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(`${apiBase}/login`, {
+      const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({ email, password }),
       });
-      if (res.ok || res.redirected) {
-        // Redirect to admin dashboard on the Express server (admin pages remain EJS for now)
-        window.location.href = `${apiBase}/admin/Dashboard`;
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || 'Invalid credentials. Please try again.');
       } else {
-        const data = await res.json().catch(() => ({}));
-        setError(data.message || 'Invalid credentials. Please try again.');
+        router.replace('/admin/dashboard');
       }
     } catch {
       setError('Network error. Please try again.');
@@ -56,6 +53,7 @@ export default function AdminLoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               autoComplete="email"
+              autoFocus
               disabled={loading}
             />
           </div>
@@ -73,7 +71,7 @@ export default function AdminLoginPage() {
           </div>
           {error && <p className={styles.error}>{error}</p>}
           <button type="submit" className={styles.btn} disabled={loading}>
-            {loading ? 'Signing in...' : 'Sign In'}
+            {loading ? 'Signing in…' : 'Sign In'}
           </button>
         </form>
       </div>
