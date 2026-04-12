@@ -8,7 +8,11 @@ const mongoose = require('mongoose');
 const Product = require('./models/product');
 const ProductCategory = require('./models/ProductCategory');
 
-const MONGO_URI = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/medical-company';
+const MONGO_URI = process.env.MONGODB_URI
+  || process.env.MONGO_URI
+  || (process.env.MONGO_PASSWORD
+    ? `mongodb+srv://${process.env.MONGO_USER || 'mhmdalazr'}:${process.env.MONGO_PASSWORD}@cluster0.r8u1rna.mongodb.net/?appName=Cluster0&retryWrites=true&w=majority&ssl=true`
+    : 'mongodb://localhost:27017/medical-company');
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 function slug(str) {
@@ -19,7 +23,7 @@ function enLang(name, desc = '', nameDesc = '') {
 }
 function productLang(name, nameDesc = '', desc = '') {
   return {
-    EN: [{ ProductName: name, ProductNameDesc: nameDesc, ProductDesc: desc, publish: true }],
+    EN: [{ ProductName: name, ProductNameDesc: nameDesc, ProductDesc: desc, WhyProductDesc: 'Manufactured to ISO 9001 and ISO 13485 standards in Sialkot, Pakistan. CE marked and SCCI certified.', publish: true }],
   };
 }
 function model(name, code, sizes, nameDesc = '') {
