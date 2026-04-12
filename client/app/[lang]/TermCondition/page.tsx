@@ -10,7 +10,7 @@ const headings: Record<Lang, string> = { EN: 'Terms & Conditions', DE: 'Allgemei
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
-  return { title: `${headings[lang] || 'Terms & Conditions'} | DragLab` };
+  return { title: `${headings[lang] || 'Terms & Conditions'} | Rhazes Healthcare` };
 }
 
 export default async function TermConditionPage({ params }: Props) {

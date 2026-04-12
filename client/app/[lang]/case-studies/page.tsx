@@ -12,7 +12,7 @@ const headings: Record<Lang, string> = { EN: 'Case Studies', DE: 'Fallstudien', 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
-  return { title: `${headings[lang]} | DragLab` };
+  return { title: `${headings[lang]} | Rhazes Healthcare` };
 }
 
 export default async function CaseStudiesPage({ params }: Props) {

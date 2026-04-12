@@ -26,8 +26,8 @@ export default function HomeHero({ slides, lang }: Props) {
     return (
       <section className={styles.heroFallback}>
         <div className={styles.heroContent}>
-          <h1>DragLab Laboratory Equipment</h1>
-          <p>Precision instruments for modern laboratories worldwide.</p>
+          <h1>Rhazes Healthcare Surgical Instruments</h1>
+          <p>Precision surgical instruments for healthcare professionals worldwide.</p>
         </div>
       </section>
     );
@@ -46,7 +46,7 @@ export default function HomeHero({ slides, lang }: Props) {
           {s.image && (
             <Image
               src={s.image}
-              alt={s.title || 'DragLab'}
+              alt={s.title || 'Rhazes Healthcare'}
               fill
               priority={i === 0}
               className={styles.slideImg}

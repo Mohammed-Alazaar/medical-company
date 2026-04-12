@@ -15,19 +15,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { product } = await getProductDetails(lang, params.productSlug);
     const block = product.Language?.[lang]?.[0] || product.Language?.EN?.[0];
     return {
-      title: block?.ProductName ? `${block.ProductName} | DragLab` : 'DragLab',
+      title: block?.ProductName ? `${block.ProductName} | Rhazes Healthcare` : 'Rhazes Healthcare',
       description: block?.ProductNameDesc || '',
     };
   } catch {
-    return { title: 'DragLab' };
+    return { title: 'Rhazes Healthcare' };
   }
 }
+
+const modelLabels: Record<Lang, string> = { EN: 'Models', DE: 'Modelle', ES: 'Modelos', TR: 'Modeller', FR: 'Modèles' };
+const breadHome: Record<Lang, string> = { EN: 'Home', DE: 'Startseite', ES: 'Inicio', TR: 'Ana Sayfa', FR: 'Accueil' };
+const productsLabel: Record<Lang, string> = { EN: 'Products', DE: 'Produkte', ES: 'Productos', TR: 'Ürünler', FR: 'Produits' };
+const codeLabel: Record<Lang, string> = { EN: 'Code', DE: 'Code', ES: 'Código', TR: 'Kod', FR: 'Code' };
+const sizesLabel: Record<Lang, string> = { EN: 'Sizes', DE: 'Größen', ES: 'Tamaños', TR: 'Boyutlar', FR: 'Tailles' };
 
 export default async function ProductPage({ params }: Props) {
   const lang = params.lang.toUpperCase() as Lang;
   if (!SUPPORTED_LANGS.includes(lang)) notFound();
 
-  let product;
+  let product: any;
   try {
     ({ product } = await getProductDetails(lang, params.productSlug));
   } catch {
@@ -38,7 +44,7 @@ export default async function ProductPage({ params }: Props) {
   if (!block) notFound();
 
   const publishedModels = (product.Models || []).filter(
-    (m) => m?.Language?.[lang]?.[0]?.publish === true || m?.Language?.EN?.[0]?.publish === true
+    (m: any) => m?.Language?.[lang]?.[0]?.publish === true || m?.Language?.EN?.[0]?.publish === true
   );
 
   return (
@@ -46,7 +52,9 @@ export default async function ProductPage({ params }: Props) {
       <div className={styles.container}>
         {/* Breadcrumb */}
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-          <Link href={`/${lang.toLowerCase()}`}>Home</Link>
+          <Link href={`/${lang.toLowerCase()}`}>{breadHome[lang]}</Link>
+          <span aria-hidden>›</span>
+          <Link href={`/${lang.toLowerCase()}/products`}>{productsLabel[lang]}</Link>
           <span aria-hidden>›</span>
           <span>{block.ProductName}</span>
         </nav>
@@ -56,17 +64,10 @@ export default async function ProductPage({ params }: Props) {
           <div className={styles.gallery}>
             {product.ProductSketch && (
               <div className={styles.mainImg}>
-                <Image
-                  src={product.ProductSketch}
-                  alt={block.ProductName}
-                  fill
-                  sizes="(max-width:768px) 100vw, 500px"
-                  className={styles.img}
-                  priority
-                />
+                <Image src={product.ProductSketch} alt={block.ProductName} fill sizes="(max-width:768px) 100vw, 500px" className={styles.img} priority />
               </div>
             )}
-            {(product.ProductPhotos || []).slice(0, 4).map((photo, i) => (
+            {(product.ProductPhotos || []).slice(0, 4).map((photo: string, i: number) => (
               <div key={i} className={styles.thumbImg}>
                 <Image src={photo} alt={`${block.ProductName} ${i + 1}`} fill className={styles.img} sizes="100px" />
               </div>
@@ -85,7 +86,7 @@ export default async function ProductPage({ params }: Props) {
                 <p>{block.ApplicationsIntro}</p>
                 {(block.Applications || []).length > 0 && (
                   <ul className={styles.appList}>
-                    {block.Applications!.map((app, i) => <li key={i}>{app}</li>)}
+                    {block.Applications!.map((app: string, i: number) => <li key={i}>{app}</li>)}
                   </ul>
                 )}
               </div>
@@ -96,23 +97,28 @@ export default async function ProductPage({ params }: Props) {
         {/* Models */}
         {publishedModels.length > 0 && (
           <section className={styles.models}>
-            <h2>{lang === 'DE' ? 'Modelle' : lang === 'ES' ? 'Modelos' : lang === 'TR' ? 'Modeller' : lang === 'FR' ? 'Modèles' : 'Models'}</h2>
+            <h2>{modelLabels[lang]}</h2>
             <div className={styles.modelsGrid}>
-              {publishedModels.map((model) => {
+              {publishedModels.map((model: any) => {
                 const mBlock = model.Language?.[lang]?.[0] || model.Language?.EN?.[0];
                 if (!mBlock) return null;
                 return (
-                  <Link
-                    key={model.slug}
-                    href={`/${lang.toLowerCase()}/products/${product.slug}/${model.slug}`}
-                    className={styles.modelCard}
-                  >
+                  <Link key={model.slug} href={`/${lang.toLowerCase()}/products/${product.slug}/${model.slug}`} className={styles.modelCard}>
                     {model.ModelThumbnail && (
                       <div className={styles.modelImg}>
                         <Image src={model.ModelThumbnail} alt={mBlock.ModelName} fill className={styles.img} sizes="200px" />
                       </div>
                     )}
-                    <span>{mBlock.ModelName}</span>
+                    <div className={styles.modelInfo}>
+                      <span className={styles.modelName}>{mBlock.ModelName}</span>
+                      {mBlock.ModelNameDesc && <span className={styles.modelDesc}>{mBlock.ModelNameDesc}</span>}
+                      {model.productCode && (
+                        <span className={styles.modelCode}>{codeLabel[lang]}: {model.productCode}</span>
+                      )}
+                      {model.availableSizes && (
+                        <span className={styles.modelSizes}>{sizesLabel[lang]}: {model.availableSizes}</span>
+                      )}
+                    </div>
                   </Link>
                 );
               })}

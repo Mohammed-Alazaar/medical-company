@@ -14,15 +14,15 @@ interface Props { params: { lang: string } }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
   const titles: Record<Lang, string> = {
-    EN: 'DragLab | Laboratory Equipment Manufacturer',
-    DE: 'DragLab | Hersteller von Laborgeräten',
-    ES: 'DragLab | Fabricante de Equipos de Laboratorio',
-    TR: 'DragLab | Laboratuvar Ekipmanları Üreticisi',
-    FR: 'DragLab | Fabricant d\'Équipements de Laboratoire',
+    EN: 'Rhazes Healthcare | Surgical Instruments Manufacturer',
+    DE: 'Rhazes Healthcare | Hersteller chirurgischer Instrumente',
+    ES: 'Rhazes Healthcare | Fabricante de Instrumentos Quirúrgicos',
+    TR: 'Rhazes Healthcare | Cerrahi Alet Üreticisi',
+    FR: 'Rhazes Healthcare | Fabricant d\'Instruments Chirurgicaux',
   };
   return {
     title: titles[lang] || titles.EN,
-    description: 'High-quality incubators, drying ovens, water stills, and water baths for global laboratories.',
+    description: 'High-quality surgical instruments manufactured in Sialkot, Pakistan. Engineered for precision, durability, and performance.',
     alternates: {
       languages: Object.fromEntries(
         SUPPORTED_LANGS.map((l) => [l.toLowerCase(), `/${l.toLowerCase()}`])

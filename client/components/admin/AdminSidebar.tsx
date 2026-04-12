@@ -39,7 +39,7 @@ export default function AdminSidebar({ user, onLogout }: Props) {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.logo}>
-        <span className={styles.logoText}>DragLab</span>
+        <span className={styles.logoText}>Rhazes</span>
         <small className={styles.logoSub}>Admin</small>
       </div>
 

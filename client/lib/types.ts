@@ -29,6 +29,8 @@ export interface ProductModel {
   ModelPhotos?: string[];
   modelcapacity?: string;
   industrySlugs?: string[];
+  productCode?: string;
+  availableSizes?: string;
   Language: Partial<Record<Lang, ModelLangBlock[]>>;
   tags?: Partial<Record<Lang, string[]>>;
 }
@@ -39,11 +41,19 @@ export interface Product {
   ProductSketch?: string;
   ProductThumbnail?: string;
   ProductPhotos?: string[];
-  ProductCategory?: string;
+  categorySlug?: string;
   Language: Partial<Record<Lang, ProductLangBlock[]>>;
   Models: ProductModel[];
   displayName?: string;
   displayDesc?: string;
+}
+
+export interface ProductCategory {
+  _id: string;
+  slug: string;
+  name: Partial<Record<Lang, string>>;
+  description: Partial<Record<Lang, string>>;
+  sortOrder: number;
 }
 
 export interface ArticleLangBlock {

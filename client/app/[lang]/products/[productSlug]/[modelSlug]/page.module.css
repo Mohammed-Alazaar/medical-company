@@ -9,6 +9,9 @@
 .img { object-fit: contain; }
 .info h1 { font-size: 2rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.5rem; line-height: 1.2; }
 .productName { font-size: 0.95rem; color: #0057a8; font-weight: 600; margin-bottom: 1rem; }
+.catalogueInfo { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+.catalogueCode { display: inline-block; background: #f0f6ff; border: 1px solid #dce8ff; border-radius: 6px; padding: 0.3rem 0.75rem; font-size: 0.88rem; color: #0057a8; }
+.catalogueSizes { display: inline-block; background: #f8f8f8; border: 1px solid #e5e7eb; border-radius: 6px; padding: 0.3rem 0.75rem; font-size: 0.88rem; color: #444; }
 .desc { font-size: 0.95rem; color: #444; line-height: 1.7; margin-bottom: 1.5rem; }
 .downloads h3 { font-size: 1rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.5rem; }
 .downloads ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }

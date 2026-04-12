@@ -14,9 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const { model } = await getModelDetails(lang, params.productSlug, params.modelSlug);
     const block = model.Language?.[lang]?.[0] || model.Language?.EN?.[0];
-    return { title: block?.ModelName ? `${block.ModelName} | DragLab` : 'DragLab' };
+    return { title: block?.ModelName ? `${block.ModelName} | Rhazes Healthcare` : 'Rhazes Healthcare' };
   } catch {
-    return { title: 'DragLab' };
+    return { title: 'Rhazes Healthcare' };
   }
 }
 
@@ -70,6 +70,20 @@ export default async function ModelPage({ params }: Props) {
             <h1>{modelBlock.ModelName}</h1>
             {productBlock?.ProductName && (
               <p className={styles.productName}>{productBlock.ProductName}</p>
+            )}
+            {(model.productCode || model.availableSizes) && (
+              <div className={styles.catalogueInfo}>
+                {model.productCode && (
+                  <span className={styles.catalogueCode}>
+                    {lang === 'DE' ? 'Code' : lang === 'ES' ? 'Código' : lang === 'TR' ? 'Kod' : lang === 'FR' ? 'Code' : 'Code'}: <strong>{model.productCode}</strong>
+                  </span>
+                )}
+                {model.availableSizes && (
+                  <span className={styles.catalogueSizes}>
+                    {lang === 'DE' ? 'Größen' : lang === 'ES' ? 'Tamaños' : lang === 'TR' ? 'Boyutlar' : lang === 'FR' ? 'Tailles' : 'Sizes'}: <strong>{model.availableSizes}</strong>
+                  </span>
+                )}
+              </div>
             )}
             {modelBlock.Desc && (
               <div className={styles.desc} dangerouslySetInnerHTML={{ __html: modelBlock.Desc }} />

@@ -8,11 +8,11 @@ import { subscribeNewsletter } from '@/lib/api';
 import styles from './Footer.module.css';
 
 const desc: Record<Lang, string> = {
-  EN: 'DragLab is a manufacturer and global supplier of general laboratory equipment for research institutions, industrial laboratories, and healthcare facilities.',
-  DE: 'DragLab ist ein Hersteller und globaler Anbieter von allgemeiner Laborausrüstung für Forschungseinrichtungen, industrielle Labore und Gesundheitseinrichtungen.',
-  ES: 'DragLab es un fabricante y proveedor global de equipos de laboratorio general para instituciones de investigación, laboratorios industriales y centros de atención médica.',
-  TR: 'DragLab, araştırma kurumları, endüstriyel laboratuvarlar ve sağlık tesisleri için genel laboratuvar ekipmanlarının üreticisi ve küresel tedarikçisidir.',
-  FR: "DragLab est un fabricant et fournisseur mondial d'équipements de laboratoire général pour les institutions de recherche, les laboratoires industriels et les établissements de santé.",
+  EN: 'Rhazes Healthcare is a manufacturer and global supplier of high-quality surgical instruments, crafted with precision in Sialkot, Pakistan.',
+  DE: 'Rhazes Healthcare ist ein Hersteller und globaler Anbieter hochwertiger chirurgischer Instrumente, die präzise in Sialkot, Pakistan, gefertigt werden.',
+  ES: 'Rhazes Healthcare es un fabricante y proveedor global de instrumentos quirúrgicos de alta calidad, fabricados con precisión en Sialkot, Pakistán.',
+  TR: 'Rhazes Healthcare, Sialkot, Pakistan\'da hassasiyetle üretilen yüksek kaliteli cerrahi aletlerin üreticisi ve küresel tedarikçisidir.',
+  FR: "Rhazes Healthcare est un fabricant et fournisseur mondial d'instruments chirurgicaux de haute qualité, fabriqués avec précision à Sialkot, Pakistan.",
 };
 
 const t: Record<string, Record<Lang, string>> = {
@@ -85,7 +85,7 @@ export default function Footer({ lang }: Props) {
         {/* Brand */}
         <div className={styles.brand}>
           <Link href={`/${ll}`}>
-            <Image src="/assets/Imgs/logo/DragLab-Logo.png" alt="DragLab Logo" width={180} height={50} />
+            <Image src="/assets/Imgs/logo/DragLab-Logo.png" alt="Rhazes Healthcare Logo" width={180} height={50} />
           </Link>
           <p>{desc[lang]}</p>
         </div>
@@ -132,7 +132,7 @@ export default function Footer({ lang }: Props) {
 
       {/* Bottom bar */}
       <div className={styles.bottom}>
-        <p>© {new Date().getFullYear()} DragLab. {t.rights[lang]}</p>
+        <p>© {new Date().getFullYear()} Rhazes Healthcare. {t.rights[lang]}</p>
       </div>
     </footer>
   );

@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
       <div className={styles.card}>
         <div className={styles.logo}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/Imgs/logo/DragLab-Logo.png" alt="DragLab" width={160} height={45} />
+          <img src="/assets/Imgs/logo/DragLab-Logo.png" alt="Rhazes Healthcare" width={160} height={45} />
         </div>
         <h1>Admin Login</h1>
         <form className={styles.form} onSubmit={handleSubmit} noValidate>

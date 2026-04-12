@@ -3,9 +3,8 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SUPPORTED_LANGS } from '@/lib/types';
-import type { Lang } from '@/lib/types';
+import type { Lang, Product, ProductCategory } from '@/lib/types';
 import { getProducts } from '@/lib/api';
-import type { Product } from '@/lib/types';
 import styles from './page.module.css';
 
 interface Props { params: { lang: string } }
@@ -16,17 +15,32 @@ const headings: Record<Lang, string> = {
 };
 
 const descriptions: Record<Lang, string> = {
-  EN: 'High-quality laboratory equipment engineered for precision and reliability.',
-  DE: 'Hochwertige Laborgeräte, die auf Präzision und Zuverlässigkeit ausgelegt sind.',
-  ES: 'Equipos de laboratorio de alta calidad diseñados para precisión y fiabilidad.',
-  TR: 'Hassasiyet ve güvenilirlik için tasarlanmış yüksek kaliteli laboratuvar ekipmanları.',
-  FR: 'Équipements de laboratoire de haute qualité conçus pour la précision et la fiabilité.',
+  EN: 'High-quality surgical instruments manufactured in Sialkot, Pakistan. Engineered for precision, durability, and performance.',
+  DE: 'Hochwertige chirurgische Instrumente, hergestellt in Sialkot, Pakistan. Gefertigt für Präzision, Langlebigkeit und Leistung.',
+  ES: 'Instrumentos quirúrgicos de alta calidad fabricados en Sialkot, Pakistán. Diseñados para precisión, durabilidad y rendimiento.',
+  TR: 'Sialkot, Pakistan\'da üretilen yüksek kaliteli cerrahi aletler. Hassasiyet, dayanıklılık ve performans için tasarlanmıştır.',
+  FR: 'Instruments chirurgicaux de haute qualité fabriqués à Sialkot, Pakistan. Conçus pour la précision, la durabilité et la performance.',
 };
+
+const uncategorized: Record<Lang, string> = {
+  EN: 'Other', DE: 'Sonstige', ES: 'Otros', TR: 'Diğer', FR: 'Autres',
+};
+
+async function getCategories(): Promise<ProductCategory[]> {
+  const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3010';
+  try {
+    const res = await fetch(`${apiBase}/api/product-categories`, { next: { revalidate: 300 } });
+    const data = await res.json();
+    return data.categories || [];
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
   return {
-    title: `${headings[lang] || 'Products'} | DragLab`,
+    title: `${headings[lang] || 'Products'} | Rhazes Healthcare`,
     description: descriptions[lang] || descriptions.EN,
   };
 }
@@ -35,14 +49,55 @@ export default async function ProductsPage({ params }: Props) {
   const lang = params.lang.toUpperCase() as Lang;
   if (!SUPPORTED_LANGS.includes(lang)) notFound();
 
-  const { products } = await getProducts(lang).catch(() => ({ products: [] as Product[] }));
+  const [{ products }, categories] = await Promise.all([
+    getProducts(lang).catch(() => ({ products: [] as Product[] })),
+    getCategories(),
+  ]);
 
-  // Group by category
+  // Build category name lookup
+  const catNameMap: Record<string, string> = {};
+  for (const cat of categories) {
+    catNameMap[cat.slug] = cat.name?.[lang] || cat.name?.EN || cat.slug;
+  }
+
+  // Group products by categorySlug
   const grouped: Record<string, Product[]> = {};
   for (const p of products) {
-    const cat = p.ProductCategory || 'Other';
-    if (!grouped[cat]) grouped[cat] = [];
-    grouped[cat].push(p);
+    const key = p.categorySlug || '__none__';
+    if (!grouped[key]) grouped[key] = [];
+    grouped[key].push(p);
+  }
+
+  // Sort groups: known categories first (by sortOrder from API), then uncategorized
+  const sortedKeys = [
+    ...categories.map(c => c.slug).filter(s => grouped[s]),
+    ...(grouped['__none__'] ? ['__none__'] : []),
+  ];
+
+  const hasCategories = sortedKeys.length > 1 || (sortedKeys.length === 1 && sortedKeys[0] !== '__none__');
+
+  function ProductCard({ product }: { product: Product }) {
+    const block = product.Language?.[lang]?.[0] || product.Language?.EN?.[0];
+    if (!block) return null;
+    return (
+      <Link href={`/${lang.toLowerCase()}/products/${product.slug}`} className={styles.card}>
+        <div className={styles.imgWrap}>
+          {(product.ProductThumbnail || product.ProductSketch) && (
+            <Image
+              src={product.ProductThumbnail || product.ProductSketch!}
+              alt={block.ProductName}
+              fill
+              sizes="(max-width: 768px) 100vw, 280px"
+              className={styles.img}
+            />
+          )}
+        </div>
+        <div className={styles.info}>
+          <h2>{block.ProductName}</h2>
+          {block.ProductNameDesc && <p>{block.ProductNameDesc}</p>}
+        </div>
+      </Link>
+    );
   }
 
   return (
@@ -55,64 +110,20 @@ export default async function ProductsPage({ params }: Props) {
       </div>
 
       <div className={styles.container}>
-        {Object.keys(grouped).length === 0 ? (
+        {products.length === 0 ? (
           <p className={styles.empty}>No products available.</p>
-        ) : Object.keys(grouped).length === 1 ? (
-          // No categories — flat grid
+        ) : !hasCategories ? (
           <div className={styles.grid}>
-            {products.map((product) => {
-              const block = product.Language?.[lang]?.[0] || product.Language?.EN?.[0];
-              if (!block) return null;
-              return (
-                <Link key={product._id} href={`/${lang.toLowerCase()}/products/${product.slug}`} className={styles.card}>
-                  <div className={styles.imgWrap}>
-                    {(product.ProductThumbnail || product.ProductSketch) && (
-                      <Image
-                        src={product.ProductThumbnail || product.ProductSketch!}
-                        alt={block.ProductName}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 320px"
-                        className={styles.img}
-                      />
-                    )}
-                  </div>
-                  <div className={styles.info}>
-                    <h2>{block.ProductName}</h2>
-                    {block.ProductNameDesc && <p>{block.ProductNameDesc}</p>}
-                  </div>
-                </Link>
-              );
-            })}
+            {products.map(p => <ProductCard key={p._id} product={p} />)}
           </div>
         ) : (
-          // Grouped by category
-          Object.entries(grouped).map(([category, items]) => (
-            <section key={category} className={styles.section}>
-              <h2 className={styles.categoryTitle}>{category}</h2>
+          sortedKeys.map(key => (
+            <section key={key} className={styles.section}>
+              <h2 className={styles.categoryTitle}>
+                {key === '__none__' ? uncategorized[lang] : (catNameMap[key] || key)}
+              </h2>
               <div className={styles.grid}>
-                {items.map((product) => {
-                  const block = product.Language?.[lang]?.[0] || product.Language?.EN?.[0];
-                  if (!block) return null;
-                  return (
-                    <Link key={product._id} href={`/${lang.toLowerCase()}/products/${product.slug}`} className={styles.card}>
-                      <div className={styles.imgWrap}>
-                        {(product.ProductThumbnail || product.ProductSketch) && (
-                          <Image
-                            src={product.ProductThumbnail || product.ProductSketch!}
-                            alt={block.ProductName}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 320px"
-                            className={styles.img}
-                          />
-                        )}
-                      </div>
-                      <div className={styles.info}>
-                        <h3>{block.ProductName}</h3>
-                        {block.ProductNameDesc && <p>{block.ProductNameDesc}</p>}
-                      </div>
-                    </Link>
-                  );
-                })}
+                {grouped[key].map(p => <ProductCard key={p._id} product={p} />)}
               </div>
             </section>
           ))

@@ -9,7 +9,7 @@ const headings: Record<Lang, string> = { EN: 'Sustainability Policy', DE: 'Nachh
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
-  return { title: `${headings[lang]} | DragLab` };
+  return { title: `${headings[lang]} | Rhazes Healthcare` };
 }
 
 export default async function SustainabilityPolicyPage({ params }: Props) {

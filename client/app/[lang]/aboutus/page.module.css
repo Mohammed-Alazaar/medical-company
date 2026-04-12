@@ -1,15 +1,60 @@
 .page { background: #fff; }
 .hero { background: linear-gradient(135deg, #003d7a 0%, #0057a8 60%, #00a3e0 100%); padding: 5rem 1.5rem; text-align: center; }
-.heroContent { max-width: 760px; margin: 0 auto; }
+.heroContent { max-width: 800px; margin: 0 auto; }
 .heroContent h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; color: #fff; margin-bottom: 1rem; }
-.heroContent p { font-size: 1.05rem; color: rgba(255,255,255,0.9); line-height: 1.7; }
+.heroContent p { font-size: 1.05rem; color: rgba(255,255,255,0.9); line-height: 1.8; }
 .container { max-width: 1000px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 4rem; }
+
+/* Mission / Vision */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3.5rem; }
 .card { background: #f8faff; border-radius: 16px; padding: 2rem; border: 1px solid #e0eaff; }
 .cardIcon { font-size: 2.5rem; margin-bottom: 1rem; }
 .card h2 { font-size: 1.3rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.75rem; }
 .card p { font-size: 0.95rem; color: #555; line-height: 1.7; }
+
+/* Philosophy */
+.philosophy { background: #fff8e6; border-left: 4px solid #c8860a; border-radius: 0 12px 12px 0; padding: 1.75rem 2rem; margin-bottom: 3.5rem; }
+.philosophy h2 { font-size: 1.25rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.75rem; }
+.philosophy p { font-size: 0.95rem; color: #444; line-height: 1.8; font-style: italic; }
+
+/* Pillars */
+.pillarsSection { margin-bottom: 3.5rem; }
+.pillarsSection h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
+.pillarsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.pillar { background: #f0f6ff; border-radius: 12px; padding: 1.5rem; border: 1px solid #dce8ff; }
+.pillar h3 { font-size: 1rem; font-weight: 700; color: #0057a8; margin-bottom: 0.5rem; }
+.pillar p { font-size: 0.9rem; color: #555; line-height: 1.6; margin: 0; }
+
+/* Why Us */
+.whySection { margin-bottom: 3.5rem; }
+.whySection h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
+.whyGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.whyCard { background: #fff; border-radius: 12px; padding: 1.5rem 1rem; border: 1.5px solid #e0eaff; text-align: center; }
+.whyIcon { font-size: 2rem; display: block; margin-bottom: 0.75rem; }
+.whyCard h3 { font-size: 0.95rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.4rem; }
+.whyCard p { font-size: 0.85rem; color: #666; line-height: 1.5; margin: 0; }
+
+/* Certifications */
+.certs { margin-bottom: 3.5rem; }
 .certs h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.25rem; }
 .certBadges { display: flex; gap: 1rem; flex-wrap: wrap; }
 .badge { padding: 0.5rem 1.25rem; background: #0057a8; color: #fff; border-radius: 6px; font-size: 0.9rem; font-weight: 600; }
-@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+
+/* Locations */
+.locationsSection h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
+.locationsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.locationCard { background: #f8faff; border-radius: 16px; padding: 2rem; border: 1px solid #e0eaff; }
+.locationFlag { font-size: 2.5rem; margin-bottom: 1rem; }
+.locationCard h3 { font-size: 1.1rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.75rem; }
+.locationLabel { font-size: 0.8rem; font-weight: 500; color: #888; }
+.locationCard p { font-size: 0.92rem; color: #555; line-height: 1.7; margin-bottom: 0.75rem; }
+.locationContact { display: inline-block; color: #0057a8; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.locationContact:hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .cards, .pillarsGrid, .locationsGrid { grid-template-columns: 1fr; }
+  .whyGrid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .whyGrid { grid-template-columns: 1fr; }
+}

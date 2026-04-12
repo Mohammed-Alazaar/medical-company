@@ -16,11 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { caseStudy } = await getCaseStudyBySlug(lang, params.slug);
     const tr = caseStudy.translations?.[langKey] || caseStudy.translations?.en;
     return {
-      title: tr?.title ? `${tr.title} | DragLab` : 'DragLab',
+      title: tr?.title ? `${tr.title} | Rhazes Healthcare` : 'Rhazes Healthcare',
       description: tr?.summary || '',
     };
   } catch {
-    return { title: 'DragLab' };
+    return { title: 'Rhazes Healthcare' };
   }
 }
 

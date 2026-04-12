@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'DragLab | Laboratory Equipment',
-  description: 'Manufacturer of high-quality laboratory equipment for global laboratories.',
+  title: 'Rhazes Healthcare | Surgical Instruments',
+  description: 'Manufacturer and global supplier of high-quality surgical instruments from Sialkot, Pakistan.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
