@@ -18,12 +18,20 @@ const descriptions: Record<Lang, string> = {
   EN: 'High-quality surgical instruments manufactured in Sialkot, Pakistan. Engineered for precision, durability, and performance.',
   DE: 'Hochwertige chirurgische Instrumente, hergestellt in Sialkot, Pakistan. Gefertigt für Präzision, Langlebigkeit und Leistung.',
   ES: 'Instrumentos quirúrgicos de alta calidad fabricados en Sialkot, Pakistán. Diseñados para precisión, durabilidad y rendimiento.',
-  TR: 'Sialkot, Pakistan\'da üretilen yüksek kaliteli cerrahi aletler. Hassasiyet, dayanıklılık ve performans için tasarlanmıştır.',
+  TR: "Sialkot, Pakistan'da üretilen yüksek kaliteli cerrahi aletler. Hassasiyet, dayanıklılık ve performans için tasarlanmıştır.",
   FR: 'Instruments chirurgicaux de haute qualité fabriqués à Sialkot, Pakistan. Conçus pour la précision, la durabilité et la performance.',
 };
 
 const uncategorized: Record<Lang, string> = {
   EN: 'Other', DE: 'Sonstige', ES: 'Otros', TR: 'Diğer', FR: 'Autres',
+};
+
+const jumpToLabel: Record<Lang, string> = {
+  EN: 'Jump to category', DE: 'Zur Kategorie', ES: 'Ir a categoría', TR: 'Kategoriye git', FR: 'Aller à la catégorie',
+};
+
+const modelsLabel: Record<Lang, string> = {
+  EN: 'models', DE: 'Modelle', ES: 'modelos', TR: 'model', FR: 'modèles',
 };
 
 async function getCategories(): Promise<ProductCategory[]> {
@@ -76,9 +84,16 @@ export default async function ProductsPage({ params }: Props) {
 
   const hasCategories = sortedKeys.length > 1 || (sortedKeys.length === 1 && sortedKeys[0] !== '__none__');
 
+  function catLabel(key: string) {
+    return key === '__none__' ? uncategorized[lang] : (catNameMap[key] || key);
+  }
+
   function ProductCard({ product }: { product: Product }) {
     const block = product.Language?.[lang]?.[0] || product.Language?.EN?.[0];
     if (!block) return null;
+    const modelCount = (product.Models ?? []).filter(
+      (m: any) => m?.Language?.[lang]?.[0]?.publish === true || m?.Language?.EN?.[0]?.publish === true
+    ).length;
     return (
       <Link href={`/${lang.toLowerCase()}/products/${product.slug}`} className={styles.card}>
         <div className={styles.imgWrap}>
@@ -95,6 +110,9 @@ export default async function ProductsPage({ params }: Props) {
         <div className={styles.info}>
           <h2>{block.ProductName}</h2>
           {block.ProductNameDesc && <p>{block.ProductNameDesc}</p>}
+          {modelCount > 0 && (
+            <span className={styles.modelCount}>{modelCount} {modelsLabel[lang]}</span>
+          )}
         </div>
       </Link>
     );
@@ -109,6 +127,22 @@ export default async function ProductsPage({ params }: Props) {
         </div>
       </div>
 
+      {/* Category quick-nav */}
+      {hasCategories && sortedKeys.length > 2 && (
+        <div className={styles.catNav}>
+          <div className={styles.catNavInner}>
+            <span className={styles.catNavLabel}>{jumpToLabel[lang]}:</span>
+            <div className={styles.catNavLinks}>
+              {sortedKeys.map(key => (
+                <a key={key} href={`#cat-${key}`} className={styles.catNavLink}>
+                  {catLabel(key)}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className={styles.container}>
         {products.length === 0 ? (
           <p className={styles.empty}>No products available.</p>
@@ -118,10 +152,11 @@ export default async function ProductsPage({ params }: Props) {
           </div>
         ) : (
           sortedKeys.map(key => (
-            <section key={key} className={styles.section}>
-              <h2 className={styles.categoryTitle}>
-                {key === '__none__' ? uncategorized[lang] : (catNameMap[key] || key)}
-              </h2>
+            <section key={key} id={`cat-${key}`} className={styles.section}>
+              <div className={styles.categoryHeader}>
+                <h2 className={styles.categoryTitle}>{catLabel(key)}</h2>
+                <span className={styles.categoryCount}>{grouped[key].length}</span>
+              </div>
               <div className={styles.grid}>
                 {grouped[key].map(p => <ProductCard key={p._id} product={p} />)}
               </div>

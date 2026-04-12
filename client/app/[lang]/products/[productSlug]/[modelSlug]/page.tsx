@@ -85,8 +85,8 @@ export default async function ModelPage({ params }: Props) {
                 )}
               </div>
             )}
-            {modelBlock.Desc && (
-              <div className={styles.desc} dangerouslySetInnerHTML={{ __html: modelBlock.Desc }} />
+            {(modelBlock.ModelDesc || modelBlock.Desc) && (
+              <div className={styles.desc} dangerouslySetInnerHTML={{ __html: modelBlock.ModelDesc || modelBlock.Desc }} />
             )}
 
             {downloads.length > 0 && (
