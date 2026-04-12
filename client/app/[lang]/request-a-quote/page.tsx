@@ -178,7 +178,7 @@ export default function QuotePage() {
                             : <div className={css.prodNoImg} />}
                         </div>
                         <p className={css.prodName}>{name}</p>
-                        {prod.Models.length > 0 && (
+                        {(prod.Models?.length ?? 0) > 0 && (
                           <span className={css.prodCount}>{prod.Models.length} {t('models', lang)}</span>
                         )}
                         <span className={css.tick}>✓</span>
@@ -195,7 +195,7 @@ export default function QuotePage() {
                     <div key={prod.slug} className={css.modelPanel}>
                       <div className={css.modelPanelHeader}>{productName(prod, lang)}</div>
                       <div className={css.modelList}>
-                        {prod.Models.map(m => {
+                        {(prod.Models ?? []).map(m => {
                           const mName = modelName(m, lang);
                           const isChecked = selectedModelSlugs.get(prod.slug)?.has(m.slug) ?? false;
                           return (
