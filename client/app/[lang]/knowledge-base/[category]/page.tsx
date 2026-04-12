@@ -11,7 +11,7 @@ interface Props { params: { lang: string; category: string } }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
   const label = decodeURIComponent(params.category);
-  return { title: `${label} | Knowledge Base | Rhazes Healthcare` };
+  return { title: `${label} | Knowledge Base | [YOUR BRAND NAME]` };
 }
 
 export default async function KnowledgeBaseCategoryPage({ params }: Props) {

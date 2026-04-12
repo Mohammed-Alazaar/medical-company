@@ -1,40 +1,46 @@
+import Link from 'next/link';
+import { BRAND } from '@/lib/site-config';
 import styles from './HomeAbout.module.css';
 import type { Lang } from '@/lib/types';
 
-const tabs: Record<Lang, Array<{ title: string; subtitle: string; desc: string }>> = {
+const tabs: Record<Lang, Array<{ icon: string; title: string; subtitle: string; desc: string }>> = {
   EN: [
-    { title: 'Innovative Excellence', subtitle: 'Pushing technology with superior design.', desc: 'We believe that the products and services we provide will enable our partners to be a global leader in laboratory and medical equipment, known for our innovation, quality, and customer-focused approach.' },
-    { title: 'Global Leadership', subtitle: 'Innovation, quality, and customer-driven success.', desc: 'We aim to empower professionals in science and healthcare with advanced, reliable, and user-friendly equipment, driving progress and improving outcomes.' },
-    { title: 'Integrity and Responsibility', subtitle: 'Empowering change through ethical commitment.', desc: 'Innovation: Continuously pushing the boundaries of technology to create cutting-edge solutions. Quality: Upholding the highest standards in product design, manufacturing, and performance.' },
+    { icon: '🏥', title: 'B2B Specialists', subtitle: 'Built for healthcare procurement.', desc: `${BRAND} supplies hospitals, medical device distributors and procurement teams worldwide. We offer volume pricing, OEM solutions and private label services for every catalogue item.` },
+    { icon: '✅', title: 'Certified Quality', subtitle: 'ISO 9001 · ISO 13485 · CE Marked.', desc: 'All instruments manufactured under ISO 9001 and ISO 13485 quality management systems. CE marking ensures compliance with EU medical device regulations across regulated markets.' },
+    { icon: '🌍', title: 'Global Reach', subtitle: 'Serving clients across 30+ countries.', desc: 'From single-site hospitals to national distributors — any order scale, reliable international shipping, full traceability and dedicated account management.' },
   ],
   DE: [
-    { title: 'Innovative Exzellenz', subtitle: 'Technologie mit überragendem Design vorantreiben.', desc: 'Wir glauben, dass unsere Produkte und Dienstleistungen unseren Partnern helfen, weltweit führend in Labor- und Medizintechnik zu werden.' },
-    { title: 'Globale Führung', subtitle: 'Innovation, Qualität und kundengesteuerter Erfolg.', desc: 'Unser Ziel ist es, Fachkräfte in Wissenschaft und Gesundheitswesen mit fortschrittlichen, zuverlässigen und benutzerfreundlichen Geräten auszustatten.' },
-    { title: 'Integrität und Verantwortung', subtitle: 'Veränderung durch ethisches Engagement fördern.', desc: 'Innovation: Die Grenzen der Technologie kontinuierlich erweitern. Qualität: Höchste Standards in Produktdesign, Fertigung und Leistung einhalten.' },
+    { icon: '🏥', title: 'B2B-Spezialisten', subtitle: 'Für die Gesundheitsbeschaffung.', desc: `${BRAND} beliefert Krankenhäuser, Medizinproduktehändler und Beschaffungsteams weltweit mit Mengenpreisen und OEM-Lösungen.` },
+    { icon: '✅', title: 'Zertifizierte Qualität', subtitle: 'ISO 9001 · ISO 13485 · CE-Kennzeichnung.', desc: 'Alle Instrumente unter ISO 9001 und ISO 13485 gefertigt. CE-Kennzeichnung für EU-Konformität.' },
+    { icon: '🌍', title: 'Globale Reichweite', subtitle: 'Kunden in 30+ Ländern.', desc: 'Zuverlässiger internationaler Versand und dediziertes Account Management für alle Auftragsgrößen.' },
   ],
   ES: [
-    { title: 'Excelencia Innovadora', subtitle: 'Impulsando la tecnología con diseño superior.', desc: 'Creemos que los productos y servicios que ofrecemos permitirán a nuestros socios ser líderes globales en equipos de laboratorio y médicos.' },
-    { title: 'Liderazgo Global', subtitle: 'Innovación, calidad y éxito orientado al cliente.', desc: 'Nuestro objetivo es empoderar a los profesionales de la ciencia y la salud con equipos avanzados, confiables y fáciles de usar.' },
-    { title: 'Integridad y Responsabilidad', subtitle: 'Empoderando el cambio mediante el compromiso ético.', desc: 'Innovación: Superar continuamente los límites de la tecnología. Calidad: Mantener los más altos estándares en el diseño y fabricación.' },
+    { icon: '🏥', title: 'Especialistas B2B', subtitle: 'Para adquisición sanitaria.', desc: `${BRAND} abastece a hospitales, distribuidores y equipos de adquisición con precios por volumen, soluciones OEM y servicios de marca privada.` },
+    { icon: '✅', title: 'Calidad Certificada', subtitle: 'ISO 9001 · ISO 13485 · Marcado CE.', desc: 'Instrumentos fabricados bajo ISO 9001 e ISO 13485 con marcado CE para mercados regulados.' },
+    { icon: '🌍', title: 'Alcance Global', subtitle: 'Clientes en más de 30 países.', desc: 'Envío internacional confiable y gestión de cuentas dedicada para pedidos de cualquier tamaño.' },
   ],
   TR: [
-    { title: 'Yenilikçi Mükemmellik', subtitle: 'Üstün tasarımla teknolojiyi ileriye taşıyoruz.', desc: 'Ürün ve hizmetlerimizin, ortaklarımızın yenilik, kalite ve müşteri odaklı yaklaşımıyla tanınan laboratuvar ve tıbbi ekipmanlarda küresel lider olmalarını sağlayacağına inanıyoruz.' },
-    { title: 'Küresel Liderlik', subtitle: 'Yenilik, kalite ve müşteri odaklı başarı.', desc: 'Bilim ve sağlık profesyonellerini gelişmiş, güvenilir ve kullanıcı dostu ekipmanlarla güçlendirmeyi hedefliyoruz.' },
-    { title: 'Dürüstlük ve Sorumluluk', subtitle: 'Etik taahhütle değişimi güçlendirmek.', desc: 'Yenilik: Teknolojiyi sürekli geliştirmek. Kalite: Ürün tasarımı ve üretiminde en yüksek standartları korumak.' },
+    { icon: '🏥', title: 'B2B Uzmanları', subtitle: 'Sağlık tedariki için tasarlandı.', desc: `${BRAND}, dünya genelinde toplu fiyatlandırma, OEM ve özel marka hizmetleri sunmaktadır.` },
+    { icon: '✅', title: 'Sertifikalı Kalite', subtitle: 'ISO 9001 · ISO 13485 · CE İşaretli.', desc: 'Tüm aletler ISO 9001 ve ISO 13485 altında üretilmekte ve CE işareti taşımaktadır.' },
+    { icon: '🌍', title: 'Küresel Erişim', subtitle: '30+ ülkede müşteriler.', desc: 'Her ölçekteki sipariş için güvenilir uluslararası kargo ve özel hesap yönetimi.' },
   ],
   FR: [
-    { title: 'Excellence Innovante', subtitle: 'Pousser la technologie avec un design supérieur.', desc: "Nous croyons que les produits et services que nous fournissons permettront à nos partenaires de devenir un leader mondial dans les équipements de laboratoire et médicaux." },
-    { title: 'Leadership Mondial', subtitle: 'Innovation, qualité et succès axé sur le client.', desc: "Nous visons à autonomiser les professionnels de la science et des soins de santé avec des équipements avancés, fiables et conviviaux." },
-    { title: 'Intégrité et Responsabilité', subtitle: "Favoriser le changement grâce à un engagement éthique.", desc: "Innovation : Repousser continuellement les limites de la technologie. Qualité : Maintenir les normes les plus élevées en conception et fabrication de produits." },
+    { icon: '🏥', title: 'Spécialistes B2B', subtitle: 'Pour les achats de santé.', desc: `${BRAND} approvisionne hôpitaux et distributeurs avec des prix en volume, des solutions OEM et des services de marque privée.` },
+    { icon: '✅', title: 'Qualité Certifiée', subtitle: 'ISO 9001 · ISO 13485 · Marquage CE.', desc: 'Instruments fabriqués sous ISO 9001 et ISO 13485 avec marquage CE pour les marchés réglementés.' },
+    { icon: '🌍', title: 'Portée Mondiale', subtitle: 'Clients dans plus de 30 pays.', desc: "Expédition internationale fiable et gestion de compte dédiée pour toutes les tailles de commandes." },
   ],
 };
 
-const headings: Record<Lang, { about: string; vision: string; mission: string; values: string }> = {
-  EN: { about: 'About Us', vision: 'Our Vision', mission: 'Our Mission', values: 'Our Values' },
-  DE: { about: 'Über Uns', vision: 'Unsere Vision', mission: 'Unsere Mission', values: 'Unsere Werte' },
-  ES: { about: 'Sobre Nosotros', vision: 'Nuestra Visión', mission: 'Nuestra Misión', values: 'Nuestros Valores' },
-  TR: { about: 'Hakkımızda', vision: 'Vizyonumuz', mission: 'Misyonumuz', values: 'Değerlerimiz' },
-  FR: { about: 'À Propos de Nous', vision: 'Notre Vision', mission: 'Notre Mission', values: 'Nos Valeurs' },
+const headings: Record<Lang, { about: string; cta: string; ctaDesc: string }> = {
+  EN: { about: 'Why Work With Us', cta: 'Ready to place an order?', ctaDesc: 'Browse our full catalogue and request a quote — our team responds within 24 hours.' },
+  DE: { about: 'Warum mit uns arbeiten', cta: 'Bereit zur Bestellung?', ctaDesc: 'Durchsuchen Sie unseren Katalog und fordern Sie ein Angebot an — Antwort innerhalb von 24 Stunden.' },
+  ES: { about: 'Por Qué Trabajar Con Nosotros', cta: '¿Listo para hacer un pedido?', ctaDesc: 'Explore nuestro catálogo y solicite una cotización — respondemos en 24 horas.' },
+  TR: { about: 'Neden Bizimle Çalışmalısınız', cta: 'Sipariş vermeye hazır mısınız?', ctaDesc: 'Kataloğumuza göz atın ve teklif isteyin — ekibimiz 24 saat içinde yanıt verir.' },
+  FR: { about: 'Pourquoi Travailler Avec Nous', cta: 'Prêt à passer une commande ?', ctaDesc: "Parcourez notre catalogue et demandez un devis — réponse dans les 24 heures." },
+};
+
+const quoteLabel: Record<Lang, string> = {
+  EN: 'Request a Quote', DE: 'Angebot anfordern', ES: 'Solicitar Cotización', TR: 'Teklif İste', FR: 'Demander un Devis',
 };
 
 interface Props { lang: Lang }
@@ -42,6 +48,7 @@ interface Props { lang: Lang }
 export default function HomeAbout({ lang }: Props) {
   const h = headings[lang] || headings.EN;
   const tabData = tabs[lang] || tabs.EN;
+  const ll = lang.toLowerCase();
 
   return (
     <section className={styles.section}>
@@ -50,12 +57,18 @@ export default function HomeAbout({ lang }: Props) {
         <div className={styles.cards}>
           {tabData.map((tab, i) => (
             <div key={i} className={styles.card}>
-              <div className={styles.icon}>{['💡', '🌍', '🤝'][i]}</div>
+              <div className={styles.icon}>{tab.icon}</div>
               <h3>{tab.title}</h3>
               <p className={styles.subtitle}>{tab.subtitle}</p>
               <p className={styles.desc}>{tab.desc}</p>
             </div>
           ))}
+        </div>
+
+        <div className={styles.cta}>
+          <h3>{h.cta}</h3>
+          <p>{h.ctaDesc}</p>
+          <Link href={`/${ll}/request-a-quote`} className={styles.ctaBtn}>{quoteLabel[lang]}</Link>
         </div>
       </div>
     </section>

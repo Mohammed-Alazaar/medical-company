@@ -10,7 +10,7 @@ const headings: Record<Lang, string> = { EN: 'Laboratory Glossary', DE: 'Laborle
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
-  return { title: `${headings[lang]} | Rhazes Healthcare` };
+  return { title: `${headings[lang]} | [YOUR BRAND NAME]` };
 }
 
 export default async function GlossaryPage({ params }: Props) {

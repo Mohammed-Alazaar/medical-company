@@ -15,11 +15,11 @@ const headings: Record<Lang, string> = {
 };
 
 const descriptions: Record<Lang, string> = {
-  EN: 'High-quality surgical instruments manufactured in Sialkot, Pakistan. Engineered for precision, durability, and performance.',
-  DE: 'Hochwertige chirurgische Instrumente, hergestellt in Sialkot, Pakistan. Gefertigt für Präzision, Langlebigkeit und Leistung.',
-  ES: 'Instrumentos quirúrgicos de alta calidad fabricados en Sialkot, Pakistán. Diseñados para precisión, durabilidad y rendimiento.',
-  TR: "Sialkot, Pakistan'da üretilen yüksek kaliteli cerrahi aletler. Hassasiyet, dayanıklılık ve performans için tasarlanmıştır.",
-  FR: 'Instruments chirurgicaux de haute qualité fabriqués à Sialkot, Pakistan. Conçus pour la précision, la durabilité et la performance.',
+  EN: 'High-quality surgical instruments engineered for precision, durability, and performance. ISO 9001 · ISO 13485 · CE Marked.',
+  DE: 'Hochwertige chirurgische Instrumente, gefertigt für Präzision, Langlebigkeit und Leistung. ISO 9001 · ISO 13485 · CE-zertifiziert.',
+  ES: 'Instrumentos quirúrgicos de alta calidad diseñados para precisión, durabilidad y rendimiento. ISO 9001 · ISO 13485 · Marcado CE.',
+  TR: 'Hassasiyet, dayanıklılık ve performans için tasarlanmış yüksek kaliteli cerrahi aletler. ISO 9001 · ISO 13485 · CE işaretli.',
+  FR: 'Instruments chirurgicaux de haute qualité conçus pour la précision, la durabilité et la performance. ISO 9001 · ISO 13485 · Marquage CE.',
 };
 
 const uncategorized: Record<Lang, string> = {
@@ -48,7 +48,7 @@ async function getCategories(): Promise<ProductCategory[]> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
   return {
-    title: `${headings[lang] || 'Products'} | Rhazes Healthcare`,
+    title: `${headings[lang] || 'Products'} | [YOUR BRAND NAME]`,
     description: descriptions[lang] || descriptions.EN,
   };
 }

@@ -11,7 +11,7 @@ const headings: Record<Lang, string> = { EN: 'Testimonials', DE: 'Referenzen', E
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
-  return { title: `${headings[lang] || 'Testimonials'} | Rhazes Healthcare` };
+  return { title: `${headings[lang] || 'Testimonials'} | [YOUR BRAND NAME]` };
 }
 
 export default async function TestimonialsPage({ params }: Props) {

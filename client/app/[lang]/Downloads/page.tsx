@@ -11,7 +11,7 @@ const headings: Record<Lang, string> = { EN: 'Downloads', DE: 'Downloads', ES: '
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
-  return { title: `${headings[lang]} | Rhazes Healthcare` };
+  return { title: `${headings[lang]} | [YOUR BRAND NAME]` };
 }
 
 export default async function DownloadsPage({ params }: Props) {

@@ -101,6 +101,23 @@
   color: #555;
 }
 
+.quoteBtn {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.75rem 1.75rem;
+  background: #0057a8;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.quoteBtn:hover {
+  background: #003f7a;
+}
+
 .models {
   border-top: 1px solid #e5e7eb;
   padding-top: 2.5rem;

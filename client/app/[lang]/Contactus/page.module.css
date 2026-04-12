@@ -2,27 +2,27 @@
 .hero { background: linear-gradient(135deg, #003d7a 0%, #0057a8 60%, #00a3e0 100%); padding: 4rem 1.5rem; text-align: center; }
 .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
 .hero p { font-size: 1rem; color: rgba(255,255,255,0.88); }
-.container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+.container { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
 
 /* Note */
-.note { display: flex; gap: 1rem; align-items: flex-start; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 3rem; }
+.note { display: flex; gap: 1rem; align-items: flex-start; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 3rem; }
 .noteIcon { font-size: 1.5rem; flex-shrink: 0; }
 .note p { font-size: 0.92rem; color: #444; line-height: 1.7; margin: 0; }
 
-/* Offices */
-.officesSection { margin-bottom: 3.5rem; }
-.officesSection h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
-.officesGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.officeCard { background: #f8faff; border-radius: 16px; padding: 1.75rem; border: 1px solid #e0eaff; }
-.officeFlag { font-size: 2.25rem; margin-bottom: 0.75rem; }
-.officeCard h3 { font-size: 1.05rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.75rem; }
-.officeType { font-size: 0.8rem; font-weight: 500; color: #888; }
-.officeAddr { font-size: 0.9rem; color: #555; line-height: 1.6; margin-bottom: 0.75rem; }
-.officePhone, .officeEmail { display: block; color: #0057a8; font-weight: 600; font-size: 0.92rem; text-decoration: none; margin-bottom: 0.25rem; }
-.officePhone:hover, .officeEmail:hover { text-decoration: underline; }
+/* Two-column layout */
+.twoCol { display: grid; grid-template-columns: 280px 1fr; gap: 2.5rem; align-items: start; }
+
+/* Contact info panel */
+.contactPanel { background: #f8faff; border-radius: 16px; padding: 1.75rem; border: 1px solid #e0eaff; }
+.contactPanel h2 { font-size: 1.1rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
+.contactItem { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 1.25rem; }
+.contactIcon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+.contactLink { color: #0057a8; font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.contactLink:hover { text-decoration: underline; }
+.contactPlaceholder { color: #666; font-size: 0.9rem; line-height: 1.6; font-style: italic; }
 
 /* Form */
-.formSection h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
+.formSection h2 { font-size: 1.35rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
 .form { display: flex; flex-direction: column; gap: 1.25rem; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .field { display: flex; flex-direction: column; gap: 0.4rem; }
@@ -35,4 +35,7 @@
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .success { padding: 1.5rem; background: #d1fae5; border-radius: 10px; color: #065f46; font-size: 1rem; font-weight: 500; }
 
-@media (max-width: 600px) { .row, .officesGrid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .twoCol { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+}

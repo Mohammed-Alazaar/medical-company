@@ -24,6 +24,8 @@
 .even { background: #f8faff; }
 .specKey { padding: 0.75rem 1rem; font-weight: 600; color: #333; width: 40%; }
 .specValue { padding: 0.75rem 1rem; color: #555; }
+.quoteBtn { display: inline-block; margin-top: 1.75rem; padding: 0.75rem 1.75rem; background: #0057a8; color: #fff; border-radius: 8px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+.quoteBtn:hover { background: #003f7a; }
 .backLink { display: inline-block; margin-top: 2rem; color: #0057a8; font-size: 0.9rem; font-weight: 600; }
 .backLink:hover { opacity: 0.7; }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .gallery { grid-template-rows: 240px 80px; } }

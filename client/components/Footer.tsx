@@ -5,14 +5,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Lang } from '@/lib/types';
 import { subscribeNewsletter } from '@/lib/api';
+import { BRAND } from '@/lib/site-config';
 import styles from './Footer.module.css';
 
 const desc: Record<Lang, string> = {
-  EN: 'Rhazes Healthcare is a manufacturer and global supplier of high-quality surgical instruments, crafted with precision in Sialkot, Pakistan.',
-  DE: 'Rhazes Healthcare ist ein Hersteller und globaler Anbieter hochwertiger chirurgischer Instrumente, die präzise in Sialkot, Pakistan, gefertigt werden.',
-  ES: 'Rhazes Healthcare es un fabricante y proveedor global de instrumentos quirúrgicos de alta calidad, fabricados con precisión en Sialkot, Pakistán.',
-  TR: 'Rhazes Healthcare, Sialkot, Pakistan\'da hassasiyetle üretilen yüksek kaliteli cerrahi aletlerin üreticisi ve küresel tedarikçisidir.',
-  FR: "Rhazes Healthcare est un fabricant et fournisseur mondial d'instruments chirurgicaux de haute qualité, fabriqués avec précision à Sialkot, Pakistan.",
+  EN: 'Global B2B supplier of professional-grade surgical instruments. ISO 9001 · ISO 13485 · CE Marked.',
+  DE: 'Globaler B2B-Lieferant für Chirurgische Instrumente in professioneller Qualität. ISO 9001 · ISO 13485 · CE-Kennzeichnung.',
+  ES: 'Proveedor global B2B de instrumentos quirúrgicos de calidad profesional. ISO 9001 · ISO 13485 · Marcado CE.',
+  TR: 'Profesyonel kalitede cerrahi aletlerin küresel B2B tedarikçisi. ISO 9001 · ISO 13485 · CE İşaretli.',
+  FR: "Fournisseur B2B mondial d'instruments chirurgicaux de qualité professionnelle. ISO 9001 · ISO 13485 · Marquage CE.",
 };
 
 const t: Record<string, Record<Lang, string>> = {
@@ -85,7 +86,7 @@ export default function Footer({ lang }: Props) {
         {/* Brand */}
         <div className={styles.brand}>
           <Link href={`/${ll}`}>
-            <Image src="/assets/Imgs/logo/DragLab-Logo.png" alt="Rhazes Healthcare Logo" width={180} height={50} />
+            <Image src="/assets/Imgs/logo/DragLab-Logo.png" alt={`${BRAND} Logo`} width={180} height={50} />
           </Link>
           <p>{desc[lang]}</p>
         </div>
@@ -132,7 +133,7 @@ export default function Footer({ lang }: Props) {
 
       {/* Bottom bar */}
       <div className={styles.bottom}>
-        <p>© {new Date().getFullYear()} Rhazes Healthcare. {t.rights[lang]}</p>
+        <p>© {new Date().getFullYear()} {BRAND}. {t.rights[lang]}</p>
       </div>
     </footer>
   );

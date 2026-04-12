@@ -90,7 +90,7 @@ export default function Navbar({ lang, navProducts }: Props) {
         <Link href={`/${lang.toLowerCase()}`} className={styles.logo}>
           <Image
             src="/assets/Imgs/logo/DragLab-Logo.png"
-            alt="Rhazes Healthcare Logo"
+            alt="[YOUR BRAND NAME] Logo"
             width={180}
             height={50}
             priority

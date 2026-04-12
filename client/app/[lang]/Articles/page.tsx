@@ -13,7 +13,7 @@ const headings: Record<Lang, string> = { EN: 'Articles', DE: 'Artikel', ES: 'Art
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
-  return { title: `${headings[lang] || 'Articles'} | Rhazes Healthcare` };
+  return { title: `${headings[lang] || 'Articles'} | [YOUR BRAND NAME]` };
 }
 
 export default async function ArticlesPage({ params, searchParams }: Props) {

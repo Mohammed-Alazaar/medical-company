@@ -9,7 +9,7 @@ const headings: Record<Lang, string> = { EN: 'Privacy Policy', DE: 'Datenschutze
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang.toUpperCase() as Lang;
-  return { title: `${headings[lang]} | Rhazes Healthcare` };
+  return { title: `${headings[lang]} | [YOUR BRAND NAME]` };
 }
 
 export default async function PrivacyPolicyPage({ params }: Props) {

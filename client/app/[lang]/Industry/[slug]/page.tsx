@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const { industry } = await getIndustryBySlug(lang, params.slug);
     const block = (industry.Language?.[lang]?.[0] || {}) as any;
-    return { title: block.slideTitle ? `${block.slideTitle} | Rhazes Healthcare` : 'Rhazes Healthcare' };
-  } catch { return { title: 'Rhazes Healthcare' }; }
+    return { title: block.slideTitle ? `${block.slideTitle} | [YOUR BRAND NAME]` : '[YOUR BRAND NAME]' };
+  } catch { return { title: '[YOUR BRAND NAME]' }; }
 }
 
 export default async function IndustryDetailPage({ params }: Props) {

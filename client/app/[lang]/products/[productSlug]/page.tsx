@@ -15,11 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { product } = await getProductDetails(lang, params.productSlug);
     const block = product.Language?.[lang]?.[0] || product.Language?.EN?.[0];
     return {
-      title: block?.ProductName ? `${block.ProductName} | Rhazes Healthcare` : 'Rhazes Healthcare',
+      title: block?.ProductName ? `${block.ProductName} | [YOUR BRAND NAME]` : '[YOUR BRAND NAME]',
       description: block?.ProductNameDesc || '',
     };
   } catch {
-    return { title: 'Rhazes Healthcare' };
+    return { title: '[YOUR BRAND NAME]' };
   }
 }
 
@@ -28,6 +28,7 @@ const breadHome: Record<Lang, string> = { EN: 'Home', DE: 'Startseite', ES: 'Ini
 const productsLabel: Record<Lang, string> = { EN: 'Products', DE: 'Produkte', ES: 'Productos', TR: 'Ürünler', FR: 'Produits' };
 const codeLabel: Record<Lang, string> = { EN: 'Code', DE: 'Code', ES: 'Código', TR: 'Kod', FR: 'Code' };
 const sizesLabel: Record<Lang, string> = { EN: 'Sizes', DE: 'Größen', ES: 'Tamaños', TR: 'Boyutlar', FR: 'Tailles' };
+const quoteLabel: Record<Lang, string> = { EN: 'Request a Quote', DE: 'Angebot anfordern', ES: 'Solicitar Cotización', TR: 'Teklif İste', FR: 'Demander un Devis' };
 
 export default async function ProductPage({ params }: Props) {
   const lang = params.lang.toUpperCase() as Lang;
@@ -91,6 +92,9 @@ export default async function ProductPage({ params }: Props) {
                 )}
               </div>
             )}
+            <Link href={`/${lang.toLowerCase()}/request-a-quote?product=${encodeURIComponent(block.ProductName)}`} className={styles.quoteBtn}>
+              {quoteLabel[lang]}
+            </Link>
           </div>
         </div>
 

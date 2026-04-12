@@ -61,8 +61,29 @@
   line-height: 1.65;
 }
 
+.cta {
+  margin-top: 3.5rem;
+  background: linear-gradient(135deg, #003d7a 0%, #0057a8 100%);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: #fff;
+}
+.cta h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.6rem; }
+.cta p { font-size: 0.95rem; opacity: 0.88; margin-bottom: 1.5rem; }
+.ctaBtn {
+  display: inline-block;
+  background: #fff;
+  color: #0057a8;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.8rem 2.25rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.ctaBtn:hover { background: #e8f0ff; transform: translateY(-2px); }
+
 @media (max-width: 900px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
+  .cards { grid-template-columns: 1fr; }
 }

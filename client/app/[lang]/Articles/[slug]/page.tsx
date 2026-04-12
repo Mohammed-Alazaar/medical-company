@@ -15,9 +15,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const { article } = await getArticleBySlug(lang, params.slug);
     const tr = article.translations?.[langKey] || article.translations?.en;
-    return { title: tr?.title ? `${tr.title} | Rhazes Healthcare` : 'Rhazes Healthcare', description: tr?.summary };
+    return { title: tr?.title ? `${tr.title} | [YOUR BRAND NAME]` : '[YOUR BRAND NAME]', description: tr?.summary };
   } catch {
-    return { title: 'Rhazes Healthcare' };
+    return { title: '[YOUR BRAND NAME]' };
   }
 }
 

@@ -40,19 +40,35 @@
 .certBadges { display: flex; gap: 1rem; flex-wrap: wrap; }
 .badge { padding: 0.5rem 1.25rem; background: #0057a8; color: #fff; border-radius: 6px; font-size: 0.9rem; font-weight: 600; }
 
-/* Locations */
-.locationsSection h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.5rem; }
-.locationsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-.locationCard { background: #f8faff; border-radius: 16px; padding: 2rem; border: 1px solid #e0eaff; }
-.locationFlag { font-size: 2.5rem; margin-bottom: 1rem; }
-.locationCard h3 { font-size: 1.1rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.75rem; }
-.locationLabel { font-size: 0.8rem; font-weight: 500; color: #888; }
-.locationCard p { font-size: 0.92rem; color: #555; line-height: 1.7; margin-bottom: 0.75rem; }
-.locationContact { display: inline-block; color: #0057a8; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
-.locationContact:hover { text-decoration: underline; }
+/* Pillar icon */
+.pillarIcon { font-size: 1.75rem; display: block; margin-bottom: 0.6rem; }
+
+/* CTA section */
+.ctaSection {
+  background: linear-gradient(135deg, #003d7a 0%, #0057a8 100%);
+  border-radius: 16px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  color: #fff;
+  margin-top: 1rem;
+}
+.ctaSection h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.75rem; }
+.ctaSection p { font-size: 1rem; opacity: 0.88; margin-bottom: 1.75rem; }
+.ctaBtn {
+  display: inline-block;
+  background: #fff;
+  color: #0057a8;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.85rem 2.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.ctaBtn:hover { background: #e8f0ff; transform: translateY(-2px); }
 
 @media (max-width: 700px) {
-  .cards, .pillarsGrid, .locationsGrid { grid-template-columns: 1fr; }
+  .cards, .pillarsGrid { grid-template-columns: 1fr; }
   .whyGrid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 480px) {

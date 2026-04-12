@@ -14,9 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const { model } = await getModelDetails(lang, params.productSlug, params.modelSlug);
     const block = model.Language?.[lang]?.[0] || model.Language?.EN?.[0];
-    return { title: block?.ModelName ? `${block.ModelName} | Rhazes Healthcare` : 'Rhazes Healthcare' };
+    return { title: block?.ModelName ? `${block.ModelName} | [YOUR BRAND NAME]` : '[YOUR BRAND NAME]' };
   } catch {
-    return { title: 'Rhazes Healthcare' };
+    return { title: '[YOUR BRAND NAME]' };
   }
 }
 
@@ -103,6 +103,12 @@ export default async function ModelPage({ params }: Props) {
                 </ul>
               </div>
             )}
+            <Link
+              href={`/${lang.toLowerCase()}/request-a-quote?product=${encodeURIComponent(productBlock?.ProductName || '')}&model=${encodeURIComponent(modelBlock.ModelName)}`}
+              className={styles.quoteBtn}
+            >
+              {lang === 'DE' ? 'Angebot anfordern' : lang === 'ES' ? 'Solicitar Cotización' : lang === 'TR' ? 'Teklif İste' : lang === 'FR' ? 'Demander un Devis' : 'Request a Quote'}
+            </Link>
           </div>
         </div>
 

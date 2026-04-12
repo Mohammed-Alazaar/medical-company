@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Rhazes Healthcare | Surgical Instruments',
-  description: 'Manufacturer and global supplier of high-quality surgical instruments from Sialkot, Pakistan.',
+  title: '[YOUR BRAND NAME] | Surgical Instruments',
+  description: 'Global B2B supplier of professional-grade surgical instruments. ISO 9001 · ISO 13485 · CE Marked.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
