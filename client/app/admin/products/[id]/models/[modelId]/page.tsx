@@ -19,6 +19,8 @@ export default function EditModelPage() {
   const [success, setSuccess] = useState('');
   const [activeLang, setActiveLang] = useState('EN');
   const [slug, setSlug] = useState('');
+  const [productCode, setProductCode] = useState('');
+  const [availableSizes, setAvailableSizes] = useState('');
   const [langData, setLangData] = useState<Record<string, Record<string, string>>>({});
   const [thumbnail, setThumbnail] = useState<File | null>(null);
 
@@ -29,6 +31,8 @@ export default function EditModelPage() {
         const m = d.model;
         setModel(m);
         setSlug(m.slug || '');
+        setProductCode(m.productCode || '');
+        setAvailableSizes(m.availableSizes || '');
         const ld: Record<string, Record<string, string>> = {};
         LANGS.forEach(lang => {
           const b = m.Language?.[lang]?.[0] || {};
@@ -57,6 +61,8 @@ export default function EditModelPage() {
     try {
       const fd = new FormData();
       fd.append('slug', slug);
+      fd.append('productCode', productCode);
+      fd.append('availableSizes', availableSizes);
       if (thumbnail) fd.append('modelThumbnail', thumbnail);
       LANGS.forEach(lang => {
         const d = langData[lang] || {};
@@ -91,11 +97,24 @@ export default function EditModelPage() {
       {success && <div className={`${styles.alert} ${styles.alertSuccess}`}>{success}</div>}
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formRow}>
-          <div className={styles.formGroup}><label>Slug</label><input value={slug} onChange={e => setSlug(e.target.value)} /></div>
+          <div className={styles.formGroup}>
+            <label>Slug</label>
+            <input value={slug} onChange={e => setSlug(e.target.value)} />
+          </div>
           <div className={styles.formGroup}>
             <label>Thumbnail</label>
             {model?.ModelThumbnail && <Image src={model.ModelThumbnail} alt="" width={100} height={75} className={styles.imgPreview} style={{ display: 'block', marginBottom: '0.5rem' }} />}
             <input type="file" accept="image/*" onChange={e => setThumbnail(e.target.files?.[0] || null)} />
+          </div>
+        </div>
+        <div className={styles.formRow}>
+          <div className={styles.formGroup}>
+            <label>Product Code <small style={{ color: '#888' }}>(catalogue reference, e.g. SCR-104-14)</small></label>
+            <input value={productCode} onChange={e => setProductCode(e.target.value)} placeholder="e.g. SCR-104-14" />
+          </div>
+          <div className={styles.formGroup}>
+            <label>Available Sizes <small style={{ color: '#888' }}>(e.g. 14cm, 15cm, 18cm)</small></label>
+            <input value={availableSizes} onChange={e => setAvailableSizes(e.target.value)} placeholder="e.g. 14cm, 15cm, 18cm" />
           </div>
         </div>
         <div className={styles.langTabs}>

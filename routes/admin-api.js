@@ -17,6 +17,7 @@ const CaseStudy         = require('../models/caseStudy');
 const Glossary          = require('../models/glossary');
 const GlossaryCategory  = require('../models/GlossaryCategory');
 const CatalogCategory   = require('../models/CatalogCategory');
+const ProductCategory   = require('../models/ProductCategory');
 const TechnicalService  = require('../models/technicalService');
 const WarrantyReg       = require('../models/warrantyRegistration');
 const ContactUs         = require('../models/contactUs');
@@ -129,6 +130,59 @@ router.get('/dashboard', ...isStaff, async (req, res, next) => {
     }
 });
 
+// ─── Product Categories ────────────────────────────────────────────────────────
+
+router.get('/product-categories', ...isStaff, async (req, res, next) => {
+    try {
+        const categories = await ProductCategory.find().sort({ sortOrder: 1, createdAt: 1 }).lean();
+        res.json({ categories });
+    } catch (err) { next(err); }
+});
+
+router.get('/product-categories/:slug', ...isStaff, async (req, res, next) => {
+    try {
+        const category = await ProductCategory.findOne({ slug: req.params.slug }).lean();
+        if (!category) return res.status(404).json({ error: 'Not found' });
+        res.json({ category });
+    } catch (err) { next(err); }
+});
+
+router.post('/product-categories', ...isStaff, async (req, res, next) => {
+    try {
+        const { slug, sortOrder, ...rest } = req.body;
+        const name = { EN: rest.name_EN || '', ES: rest.name_ES || '', DE: rest.name_DE || '', TR: rest.name_TR || '', FR: rest.name_FR || '' };
+        const description = { EN: rest.desc_EN || '', ES: rest.desc_ES || '', DE: rest.desc_DE || '', TR: rest.desc_TR || '', FR: rest.desc_FR || '' };
+        const category = new ProductCategory({ slug, name, description, sortOrder: parseInt(sortOrder) || 0 });
+        await category.save();
+        res.status(201).json({ category });
+    } catch (err) { next(err); }
+});
+
+router.put('/product-categories/:slug', ...isStaff, async (req, res, next) => {
+    try {
+        const { sortOrder, ...rest } = req.body;
+        const category = await ProductCategory.findOne({ slug: req.params.slug });
+        if (!category) return res.status(404).json({ error: 'Not found' });
+        const langs = ['EN', 'ES', 'DE', 'TR', 'FR'];
+        langs.forEach(l => {
+            if (rest[`name_${l}`] !== undefined) category.name[l] = rest[`name_${l}`];
+            if (rest[`desc_${l}`] !== undefined) category.description[l] = rest[`desc_${l}`];
+        });
+        if (sortOrder !== undefined) category.sortOrder = parseInt(sortOrder) || 0;
+        category.markModified('name');
+        category.markModified('description');
+        await category.save();
+        res.json({ category });
+    } catch (err) { next(err); }
+});
+
+router.delete('/product-categories/:slug', ...isAdminOnly, async (req, res, next) => {
+    try {
+        await ProductCategory.findOneAndDelete({ slug: req.params.slug });
+        res.json({ ok: true });
+    } catch (err) { next(err); }
+});
+
 // ─── Products ─────────────────────────────────────────────────────────────────
 
 router.get('/products', ...isStaff, async (req, res, next) => {
@@ -137,7 +191,7 @@ router.get('/products', ...isStaff, async (req, res, next) => {
     const skip = (page - 1) * limit;
     try {
         const [prods, total] = await Promise.all([
-            Product.find().select(['slug', 'ProductThumbnail', 'isDraft', 'Language.EN', 'createdAt']).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+            Product.find().select(['slug', 'ProductThumbnail', 'isDraft', 'categorySlug', 'Language.EN', 'createdAt']).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
             Product.countDocuments(),
         ]);
         res.json({ products: prods, total, page, totalPages: Math.ceil(total / limit) });
@@ -180,7 +234,8 @@ router.post('/products', ...isStaff, uploadProductImages, async (req, res, next)
                 publish: fields[`publish_${lang}`] === 'true',
             }];
         });
-        const product = new Product({ slug, isDraft: isDraft === 'true', Language, ProductThumbnail, ProductSketch });
+        const categorySlug = fields.categorySlug || '';
+        const product = new Product({ slug, isDraft: isDraft === 'true', Language, ProductThumbnail, ProductSketch, categorySlug });
         await product.save();
         res.status(201).json({ product });
     } catch (err) { next(err); }
@@ -208,6 +263,7 @@ router.put('/products/:id', ...isStaff, uploadProductImages, async (req, res, ne
         }
         if (slug) product.slug = slug;
         if (isDraft !== undefined) product.isDraft = isDraft === 'true';
+        if (fields.categorySlug !== undefined) product.categorySlug = fields.categorySlug;
         const langs = ['EN', 'ES', 'DE', 'TR', 'FR'];
         langs.forEach(lang => {
             if (!product.Language) product.Language = {};
@@ -272,7 +328,9 @@ router.post('/products/:productId/models', ...isStaff, uploadProductImages, asyn
                 publish: fields[`publish_${lang}`] === 'true',
             }];
         });
-        const model = { slug, ModelThumbnail, Language, industrySlugs: industrySlugs ? (Array.isArray(industrySlugs) ? industrySlugs : [industrySlugs]) : [] };
+        const productCode = fields.productCode || '';
+        const availableSizes = fields.availableSizes || '';
+        const model = { slug, ModelThumbnail, Language, industrySlugs: industrySlugs ? (Array.isArray(industrySlugs) ? industrySlugs : [industrySlugs]) : [], productCode, availableSizes };
         product.Models.push(model);
         await product.save();
         res.status(201).json({ product });
@@ -297,6 +355,8 @@ router.put('/products/:productId/models/:modelId', ...isStaff, uploadProductImag
         }
         if (slug) model.slug = slug;
         if (industrySlugs) model.industrySlugs = Array.isArray(industrySlugs) ? industrySlugs : [industrySlugs];
+        if (fields.productCode !== undefined) model.productCode = fields.productCode;
+        if (fields.availableSizes !== undefined) model.availableSizes = fields.availableSizes;
         const langs = ['EN', 'ES', 'DE', 'TR', 'FR'];
         langs.forEach(lang => {
             if (!model.Language) model.Language = {};

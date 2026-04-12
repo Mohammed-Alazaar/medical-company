@@ -16,6 +16,7 @@ const CaseStudy = require('../models/caseStudy');
 const Glossary = require('../models/glossary');
 const GlossaryCategory = require('../models/GlossaryCategory');
 const CatalogCategory = require('../models/CatalogCategory');
+const ProductCategory = require('../models/ProductCategory');
 
 const VALID_LANGS = new Set(['EN', 'ES', 'DE', 'TR', 'FR']);
 
@@ -23,6 +24,17 @@ function getLang(req) {
     const raw = (req.query.lang || 'EN').toUpperCase();
     return VALID_LANGS.has(raw) ? raw : 'EN';
 }
+
+// ─── Product Categories (public) ──────────────────────────────────────────────
+
+router.get('/product-categories', async (req, res) => {
+    try {
+        const categories = await ProductCategory.find().sort({ sortOrder: 1, createdAt: 1 }).lean();
+        res.json({ categories });
+    } catch (err) {
+        res.status(500).json({ categories: [] });
+    }
+});
 
 // ─── Nav Products ─────────────────────────────────────────────────────────────
 
@@ -128,7 +140,7 @@ router.get('/products', async (req, res) => {
         const products = await Product.find({
             [`Language.${lang}`]: { $elemMatch: { publish: true } },
         })
-            .select(['slug', 'ProductThumbnail', 'ProductSketch', 'ProductCategory', `Language.${lang}`, 'Language.EN'])
+            .select(['slug', 'ProductThumbnail', 'ProductSketch', 'categorySlug', `Language.${lang}`, 'Language.EN'])
             .lean();
 
         res.json({ products });

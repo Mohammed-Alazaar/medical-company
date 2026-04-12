@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from '../../admin.module.css';
@@ -15,9 +15,17 @@ export default function NewProductPage() {
   const [activeLang, setActiveLang] = useState('EN');
   const [slug, setSlug] = useState('');
   const [isDraft, setIsDraft] = useState(true);
+  const [categorySlug, setCategorySlug] = useState('');
   const [langData, setLangData] = useState<Record<string, Record<string, string>>>({});
   const [thumbnail, setThumbnail] = useState<File | null>(null);
   const [sketch, setSketch] = useState<File | null>(null);
+  const [categories, setCategories] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/admin/product-categories', { credentials: 'include' })
+      .then(r => r.json())
+      .then(d => setCategories(d.categories || []));
+  }, []);
 
   function updateLang(lang: string, field: string, value: string) {
     setLangData(prev => ({ ...prev, [lang]: { ...(prev[lang] || {}), [field]: value } }));
@@ -31,6 +39,7 @@ export default function NewProductPage() {
       const fd = new FormData();
       fd.append('slug', slug);
       fd.append('isDraft', String(isDraft));
+      fd.append('categorySlug', categorySlug);
       if (thumbnail) fd.append('productThumbnail', thumbnail);
       if (sketch) fd.append('productSketch', sketch);
       LANGS.forEach(lang => {
@@ -61,13 +70,24 @@ export default function NewProductPage() {
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
             <label>Slug *</label>
-            <input value={slug} onChange={e => setSlug(e.target.value)} required placeholder="e.g. incubator-di-30" />
+            <input value={slug} onChange={e => setSlug(e.target.value)} required placeholder="e.g. dressing-scissors" />
           </div>
           <div className={styles.formGroup}>
             <label>Start as Draft?</label>
             <select value={isDraft ? 'draft' : 'published'} onChange={e => setIsDraft(e.target.value === 'draft')}>
               <option value="draft">Draft</option>
               <option value="published">Published</option>
+            </select>
+          </div>
+        </div>
+        <div className={styles.formRow}>
+          <div className={styles.formGroup}>
+            <label>Category</label>
+            <select value={categorySlug} onChange={e => setCategorySlug(e.target.value)}>
+              <option value="">— No Category —</option>
+              {categories.map((cat: any) => (
+                <option key={cat.slug} value={cat.slug}>{cat.name?.EN || cat.slug}</option>
+              ))}
             </select>
           </div>
         </div>
@@ -101,4 +121,3 @@ export default function NewProductPage() {
     </div>
   );
 }
-

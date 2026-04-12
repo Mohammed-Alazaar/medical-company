@@ -21,12 +21,19 @@ export default function EditProductPage() {
   const [success, setSuccess] = useState('');
   const [activeLang, setActiveLang] = useState('EN');
 
-  // Form fields
   const [slug, setSlug] = useState('');
   const [isDraft, setIsDraft] = useState(false);
+  const [categorySlug, setCategorySlug] = useState('');
   const [langData, setLangData] = useState<Record<string, Record<string, string>>>({});
   const [thumbnail, setThumbnail] = useState<File | null>(null);
   const [sketch, setSketch] = useState<File | null>(null);
+  const [categories, setCategories] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/admin/product-categories', { credentials: 'include' })
+      .then(r => r.json())
+      .then(d => setCategories(d.categories || []));
+  }, []);
 
   useEffect(() => {
     if (isNew) return;
@@ -37,6 +44,7 @@ export default function EditProductPage() {
         setProduct(p);
         setSlug(p.slug || '');
         setIsDraft(p.isDraft || false);
+        setCategorySlug(p.categorySlug || '');
         const ld: Record<string, Record<string, string>> = {};
         LANGS.forEach(lang => {
           const block = p.Language?.[lang]?.[0] || {};
@@ -65,6 +73,7 @@ export default function EditProductPage() {
       const fd = new FormData();
       fd.append('slug', slug);
       fd.append('isDraft', String(isDraft));
+      fd.append('categorySlug', categorySlug);
       if (thumbnail) fd.append('productThumbnail', thumbnail);
       if (sketch) fd.append('productSketch', sketch);
       LANGS.forEach(lang => {
@@ -122,6 +131,18 @@ export default function EditProductPage() {
             <select value={isDraft ? 'draft' : 'published'} onChange={e => setIsDraft(e.target.value === 'draft')}>
               <option value="published">Published</option>
               <option value="draft">Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <div className={styles.formRow}>
+          <div className={styles.formGroup}>
+            <label>Category</label>
+            <select value={categorySlug} onChange={e => setCategorySlug(e.target.value)}>
+              <option value="">— No Category —</option>
+              {categories.map((cat: any) => (
+                <option key={cat.slug} value={cat.slug}>{cat.name?.EN || cat.slug}</option>
+              ))}
             </select>
           </div>
         </div>

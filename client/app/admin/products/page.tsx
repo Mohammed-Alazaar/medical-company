@@ -40,7 +40,7 @@ export default function ProductsPage() {
         <>
           <div className={styles.tableWrap}>
             <table className={styles.table}>
-              <thead><tr><th>Image</th><th>Name</th><th>Slug</th><th>Status</th><th>Actions</th></tr></thead>
+              <thead><tr><th>Image</th><th>Name</th><th>Slug</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
               <tbody>
                 {data?.products?.map((p: any) => {
                   const block = p.Language?.EN?.[0];
@@ -51,6 +51,7 @@ export default function ProductsPage() {
                       </td>
                       <td><strong>{block?.ProductName || '—'}</strong><br /><small style={{ color: '#999' }}>{block?.ProductNameDesc}</small></td>
                       <td><code style={{ fontSize: '0.78rem' }}>{p.slug}</code></td>
+                      <td><small style={{ color: '#666' }}>{p.categorySlug || '—'}</small></td>
                       <td>
                         <span className={`${styles.badge} ${p.isDraft ? styles.badgeYellow : styles.badgeGreen}`}>
                           {p.isDraft ? 'Draft' : 'Published'}

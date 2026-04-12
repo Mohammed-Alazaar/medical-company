@@ -15,6 +15,8 @@ export default function NewModelPage() {
   const [error, setError] = useState('');
   const [activeLang, setActiveLang] = useState('EN');
   const [slug, setSlug] = useState('');
+  const [productCode, setProductCode] = useState('');
+  const [availableSizes, setAvailableSizes] = useState('');
   const [langData, setLangData] = useState<Record<string, Record<string, string>>>({});
   const [thumbnail, setThumbnail] = useState<File | null>(null);
 
@@ -29,6 +31,8 @@ export default function NewModelPage() {
     try {
       const fd = new FormData();
       fd.append('slug', slug);
+      fd.append('productCode', productCode);
+      fd.append('availableSizes', availableSizes);
       if (thumbnail) fd.append('modelThumbnail', thumbnail);
       LANGS.forEach(lang => {
         const d = langData[lang] || {};
@@ -56,8 +60,24 @@ export default function NewModelPage() {
       {error && <div className={`${styles.alert} ${styles.alertError}`}>{error}</div>}
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formRow}>
-          <div className={styles.formGroup}><label>Model Slug *</label><input value={slug} onChange={e => setSlug(e.target.value)} required placeholder="e.g. incubator-di-30-digital" /></div>
-          <div className={styles.formGroup}><label>Thumbnail</label><input type="file" accept="image/*" onChange={e => setThumbnail(e.target.files?.[0] || null)} /></div>
+          <div className={styles.formGroup}>
+            <label>Model Slug *</label>
+            <input value={slug} onChange={e => setSlug(e.target.value)} required placeholder="e.g. dressing-scissors-straight-sharp" />
+          </div>
+          <div className={styles.formGroup}>
+            <label>Thumbnail</label>
+            <input type="file" accept="image/*" onChange={e => setThumbnail(e.target.files?.[0] || null)} />
+          </div>
+        </div>
+        <div className={styles.formRow}>
+          <div className={styles.formGroup}>
+            <label>Product Code <small style={{ color: '#888' }}>(catalogue reference, e.g. SCR-104-14)</small></label>
+            <input value={productCode} onChange={e => setProductCode(e.target.value)} placeholder="e.g. SCR-104-14" />
+          </div>
+          <div className={styles.formGroup}>
+            <label>Available Sizes <small style={{ color: '#888' }}>(e.g. 14cm, 15cm, 18cm)</small></label>
+            <input value={availableSizes} onChange={e => setAvailableSizes(e.target.value)} placeholder="e.g. 14cm, 15cm, 18cm" />
+          </div>
         </div>
         <div className={styles.langTabs}>
           {LANGS.map(l => <button key={l} type="button" className={`${styles.langTab} ${activeLang === l ? styles.active : ''}`} onClick={() => setActiveLang(l)}>{LANG_LABELS[l]}</button>)}

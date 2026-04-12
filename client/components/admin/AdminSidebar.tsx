@@ -13,6 +13,7 @@ interface Props {
 const NAV = [
   { label: 'Dashboard', href: '/admin/dashboard', icon: '🏠' },
   { label: 'Products', href: '/admin/products', icon: '📦' },
+  { label: 'Product Categories', href: '/admin/product-categories', icon: '🗂️' },
   { label: 'Slideshow', href: '/admin/slideshow', icon: '🖼️' },
   { label: 'Articles', href: '/admin/articles', icon: '📰' },
   { label: 'Industries', href: '/admin/industries', icon: '🏭' },

@@ -188,6 +188,8 @@ const ModelsSchema = new Schema({
     },
     isPublished: { type: Boolean, default: false },
     slug: { type: String, required: false }, // ✅ Model slug
+    productCode: { type: String, default: '' }, // e.g. SCR-104-14
+    availableSizes: { type: String, default: '' }, // e.g. 14cm, 15cm, 18cm
 
 }, { timestamps: true });
 
@@ -308,6 +310,7 @@ const productSchema = new Schema({
     Models: [ModelsSchema],
     isDraft: { type: Boolean, default: false },
     slug: { type: String, required: false, unique: true }, // ✅ Product slug
+    categorySlug: { type: String, default: '' }, // Reference to ProductCategory slug
 
 }, { timestamps: true });
 
